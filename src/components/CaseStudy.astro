@@ -1,0 +1,118 @@
+---
+import { ui, caseStudies, type Lang } from '../content/site';
+import { caseHref, homeHref, url } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const all = caseStudies[lang];
+const i = all.findIndex((c) => c.slug === slug);
+const c = all[i]!;
+const next = all[(i + 1) % all.length]!;
+---
+
+<article>
+  <header class="cs-hero">
+    <div class="container">
+      <a class="text-link back" href={`${homeHref(lang)}#work`}><span aria-hidden="true">←</span> {t.caseStudy.back}</a>
+      <p class="eyebrow">
+        {c.index} · {c.company}{c.client && <> × {c.client}</>}
+      </p>
+      <h1 class="cs-title">{c.title}</h1>
+      <p class="cs-summary">{c.summary}</p>
+      <dl class="cs-facts">
+        <div><dt>{t.caseStudy.role}</dt><dd>{c.role}</dd></div>
+        <div><dt>{t.caseStudy.period}</dt><dd>{c.period}</dd></div>
+        <div><dt>{t.caseStudy.location}</dt><dd>{c.location}</dd></div>
+        <div><dt>{t.caseStudy.sector}</dt><dd>{c.sector}</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="section cs-section">
+    <div class="container cs-grid">
+      <h2 class="cs-label">{t.caseStudy.context}</h2>
+      <div class="cs-content" data-reveal>
+        {c.context.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+    <div class="container cs-grid">
+      <h2 class="cs-label">{t.caseStudy.mission}</h2>
+      <ul class="cs-content cs-bullets" data-reveal>
+        {c.mission.map((m) => <li>{m}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="cs-label cs-label-center">{t.caseStudy.approach}</h2>
+      <ol class="steps">
+        {
+          c.approach.map((s, n) => (
+            <li class="step" data-reveal>
+              <span class="step-num">0{n + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cs-section">
+    <div class="container cs-grid">
+      <h2 class="cs-label">{t.caseStudy.deliverables}</h2>
+      <ul class="cs-content pills" data-reveal>
+        {c.deliverables.map((d) => <li>{d}</li>)}
+      </ul>
+    </div>
+
+    <div class="container">
+      <h2 class="cs-label cs-label-gallery">{t.caseStudy.gallery}</h2>
+      <div class="gallery">
+        {
+          c.visuals.map((v) => (
+            <figure class:list={['gallery-item', { wide: v.wide }]} data-reveal>
+              {v.image ? (
+                <img src={url(v.image)} alt={v.label} loading="lazy" />
+              ) : (
+                <div class="placeholder">
+                  <span class="placeholder-mark" aria-hidden="true">✦</span>
+                  <span class="placeholder-soon">{t.caseStudy.visualSoon}</span>
+                </div>
+              )}
+              <figcaption>{v.label}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      c.note && (
+        <div class="container">
+          <aside class="cs-note" data-reveal>
+            <p class="kicker">{c.note.title}</p>
+            <p class="cs-note-text">{c.note.text}</p>
+          </aside>
+        </div>
+      )
+    }
+  </section>
+
+  <nav class="cs-next" aria-label={t.caseStudy.next}>
+    <div class="container cs-next-inner">
+      <a class="cs-next-link" href={caseHref(lang, next.slug)}>
+        <span class="kicker kicker-light">{t.caseStudy.next}</span>
+        <span class="cs-next-title">{next.title} <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="btn btn-light" href={`${homeHref(lang)}#contact`}>{t.caseStudy.contactCta}</a>
+    </div>
+  </nav>
+</article>

@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/cora.webp';
+import {
+  ui,
+  profile,
+  caseStudies,
+  experience,
+  expertise,
+  tools,
+  education,
+  languages,
+  type Lang,
+} from '../content/site';
+import { caseHref, url } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const cases = caseStudies[lang];
+---
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="hero-title">
+        Cora<br /><em>Oudin</em>
+      </h1>
+      <p class="hero-role">{t.hero.role}</p>
+      <p class="hero-lede">{t.hero.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">{t.hero.ctaWork} <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={url(profile.resume)} download>{t.hero.ctaResume}</a>
+      </div>
+      <p class="hero-location"><span class="dot" aria-hidden="true"></span>{t.hero.location}</p>
+    </div>
+    <div class="hero-photo">
+      <div class="arch-outline" aria-hidden="true"></div>
+      <div class="arch">
+        <Image src={portrait} alt={t.hero.photoAlt} widths={[400, 640, 800]} sizes="(max-width: 860px) 70vw, 400px" loading="eager" fetchpriority="high" />
+      </div>
+      <span class="sparkle sparkle-1" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-2" aria-hidden="true">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- KEY FIGURES -->
+<section class="figures" aria-label={lang === 'en' ? 'Key figures' : 'Chiffres clés'}>
+  <div class="container figures-grid">
+    {
+      t.figures.map((f) => (
+        <div class="figure" data-reveal>
+          <span class="figure-value">{f.value}</span>
+          <span class="figure-label">{f.label}</span>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container about-grid">
+    <div data-reveal>
+      <p class="kicker">{t.about.kicker}</p>
+      <h2 class="section-title" set:html={t.about.title} />
+    </div>
+    <div class="about-text" data-reveal>
+      {t.about.paragraphs.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      <p class="signature" aria-hidden="true">Cora</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t.process.kicker}</p>
+      <h2 class="section-title" set:html={t.process.title} />
+    </div>
+    <ol class="steps">
+      {
+        t.process.steps.map((s, i) => (
+          <li class="step" data-reveal>
+            <span class="step-num">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t.work.kicker}</p>
+      <h2 class="section-title" set:html={t.work.title} />
+    </div>
+    <ul class="cases">
+      {
+        cases.map((c) => (
+          <li data-reveal>
+            <a class="case-card" href={caseHref(lang, c.slug)}>
+              <div class="case-visual" aria-hidden="true">
+                {c.visuals[0]?.image ? (
+                  <img src={url(c.visuals[0].image)} alt="" loading="lazy" />
+                ) : (
+                  <span class="case-visual-index">{c.index}</span>
+                )}
+              </div>
+              <div class="case-body">
+                <p class="case-meta">
+                  {c.company}
+                  {c.client && <> · {c.client}</>} · {c.period}
+                </p>
+                <h3 class="case-title">{c.title}</h3>
+                <p class="case-summary">{c.summary}</p>
+                <span class="case-link">
+                  {t.work.read} <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section section-alt">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t.experience.kicker}</p>
+      <h2 class="section-title" set:html={t.experience.title} />
+    </div>
+    <ol class="timeline">
+      {
+        experience[lang].map((x) => (
+          <li class="tl-item" data-reveal>
+            <div class="tl-when">
+              <span>{x.period}</span>
+              <span class="tl-where">{x.location}</span>
+            </div>
+            <div class="tl-what">
+              <h3>
+                {x.role} <span class="tl-company">· {x.company}</span>
+              </h3>
+              <p>{x.text}</p>
+              {x.caseSlug && (
+                <a class="text-link" href={caseHref(lang, x.caseSlug)}>
+                  {t.experience.caseLink} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="kicker">{t.skills.kicker}</p>
+      <h2 class="section-title" set:html={t.skills.title} />
+    </div>
+    <div class="skills-grid">
+      <div class="skills-block" data-reveal>
+        <h3 class="block-title">{t.skills.expertise}</h3>
+        <ul class="pills">
+          {expertise[lang].map((e) => <li>{e}</li>)}
+        </ul>
+      </div>
+      <div class="skills-block" data-reveal>
+        <h3 class="block-title">{t.skills.tools}</h3>
+        <dl class="tools">
+          {
+            tools[lang].map((g) => (
+              <div>
+                <dt>{g.group}</dt>
+                <dd>{g.items.join(' · ')}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="skills-block" data-reveal>
+        <h3 class="block-title">{t.skills.education}</h3>
+        <ul class="plain-list">
+          {
+            education[lang].map((e) => (
+              <li>
+                <strong>{e.degree}</strong>
+                <span>
+                  {e.school} · {e.year}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="block-title block-title-spaced">{t.skills.languages}</h3>
+        <ul class="plain-list">
+          {
+            languages[lang].map((l) => (
+              <li>
+                <strong>{l.name}</strong>
+                <span>{l.level}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="container contact-inner" data-reveal>
+    <p class="kicker kicker-light">{t.contact.kicker}</p>
+    <h2 class="section-title contact-title" set:html={t.contact.title} />
+    <p class="contact-text">{t.contact.text}</p>
+    <ul class="contact-list">
+      <li>
+        <span class="contact-label">{t.contact.email}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+      </li>
+      <li>
+        <span class="contact-label">{t.contact.phone}</span>
+        <a href={profile.phoneHref}>{profile.phone}</a>
+      </li>
+      <li>
+        <span class="contact-label">{t.contact.linkedin}</span>
+        <a href={profile.linkedin} target="_blank" rel="noopener">in/coraline-oudin</a>
+      </li>
+    </ul>
+    <a class="btn btn-light" href={url(profile.resume)} download>{t.contact.resume}</a>
+  </div>
+</section>

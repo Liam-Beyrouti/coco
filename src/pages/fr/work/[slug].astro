@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CaseStudy from '../../../components/CaseStudy.astro';
+import { caseStudies } from '../../../content/site';
+import { caseHref } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return caseStudies.fr.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props;
+---
+
+<Base lang="fr" title={`${c.title} · Cora Oudin`} description={c.summary} altHref={caseHref('en', c.slug)}>
+  <CaseStudy lang="fr" slug={c.slug} />
+</Base>
