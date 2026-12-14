@@ -12,12 +12,14 @@ npm run build    # outputs dist/
 
 ## Where things live
 
+Five pages, each in English (`/`) and French (`/fr/`): home, about, work (+ one page per project), experience, contact.
+
 | What | File |
 | --- | --- |
-| All text (EN + FR), experience, case studies | `src/content/site.ts` |
-| Colors, fonts, layout | `src/styles/global.css` (palette at the top) |
-| Home page sections | `src/components/Home.astro` |
-| Case study template | `src/components/CaseStudy.astro` |
+| All text (EN + FR), experience, projects | `src/content/site.ts` |
+| Colors, font, layout | `src/styles/global.css` (palette at the top) |
+| Pages | `src/pages/[...lang]/` (one file serves both languages) |
+| Header, footer, page numbers | `src/layouts/Base.astro` |
 | Portrait | `src/assets/cora.webp` |
 | Résumé PDF, favicon, social share image | `public/` |
 
@@ -26,7 +28,6 @@ npm run build    # outputs dist/
 1. Drop the image in `public/work/` (e.g. `public/work/virage-feed.jpg`).
 2. In `src/content/site.ts`, on the matching slot in `visuals`, add `image: 'work/virage-feed.jpg'`
    (do it in both `en` and `fr`).
-3. The first visual of each case study is also used as its card image on the home page.
 
 ## Deploy (GitHub Pages)
 

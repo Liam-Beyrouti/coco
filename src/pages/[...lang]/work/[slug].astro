@@ -1,0 +1,86 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Block from '../../../components/Block.astro';
+import { ui, folio, caseStudies, langs } from '../../../content/site';
+import { href, url } from '../../../lib/paths';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    caseStudies[lang].map((c) => ({
+      params: { lang: lang === 'en' ? undefined : lang, slug: c.slug },
+      props: { lang, slug: c.slug },
+    })),
+  );
+}
+
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const all = caseStudies[lang];
+const i = all.findIndex((c) => c.slug === slug);
+const c = all[i]!;
+const next = all[(i + 1) % all.length]!;
+const projectWord = lang === 'en' ? 'Project' : 'Projet';
+---
+
+<Base lang={lang} path={`work/${slug}/`} title={c.title} description={c.summary} section="work">
+  <header class="wrap page-head">
+    <p class="crumbs">
+      <a href={href(lang, 'work/')}>{t.caseStudy.back}</a> / {projectWord} {c.no}
+    </p>
+    <div class="page-head-row">
+      <h1 class="page-title">{c.title}</h1>
+      <span class="page-folio" aria-hidden="true">{folio.work}.{c.no}</span>
+    </div>
+    <p class="lead page-lead">{c.summary}</p>
+    <dl class="facts">
+      <div><dt>{t.caseStudy.role}</dt><dd>{c.role}</dd></div>
+      <div><dt>{t.caseStudy.period}</dt><dd>{c.period}</dd></div>
+      <div><dt>{t.caseStudy.location}</dt><dd>{c.location}</dd></div>
+      <div><dt>{t.caseStudy.sector}</dt><dd>{c.sector}</dd></div>
+    </dl>
+  </header>
+
+  <Block heading={t.caseStudy.context}>
+    <div class="prose">{c.context.map((p) => <p>{p}</p>)}</div>
+  </Block>
+
+  <Block heading={t.caseStudy.mission}>
+    <ul class="dash-list">{c.mission.map((m) => <li>{m}</li>)}</ul>
+  </Block>
+
+  <Block heading={t.caseStudy.deliverables}>
+    <ul class="cols-list">{c.deliverables.map((d) => <li>{d}</li>)}</ul>
+  </Block>
+
+  <Block heading={t.caseStudy.figures}>
+    <div class="plates">
+      {
+        c.visuals.map((v, n) => (
+          <figure class="plate">
+            {v.image ? (
+              <img src={url(v.image)} alt={v.label} loading="lazy" />
+            ) : (
+              <div class="plate-empty">{t.caseStudy.visualSoon}</div>
+            )}
+            <figcaption>
+              {t.caseStudy.fig} {n + 1}. {v.label}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </Block>
+
+  {
+    c.afterword && (
+      <Block heading={lang === 'en' ? 'Afterwards' : 'Et ensuite'}>
+        <p class="prose">{c.afterword}</p>
+      </Block>
+    )
+  }
+
+  <nav class="wrap next" aria-label={t.caseStudy.next}>
+    <span class="next-label">{t.caseStudy.next}</span>
+    <a href={href(lang, `work/${next.slug}/`)}>{next.title} →</a>
+  </nav>
+</Base>

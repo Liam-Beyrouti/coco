@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Block from '../../components/Block.astro';
+import portrait from '../../assets/cora.webp';
+import { ui, folio, languages } from '../../content/site';
+import { langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+const [first, ...rest] = t.about.paragraphs;
+---
+
+<Base lang={lang} path="about/" title={t.about.title} description={t.about.description} section="about">
+  <PageHead title={t.about.title} folio={folio.about} />
+
+  <section class="wrap block about">
+    <figure class="about-photo">
+      <Image src={portrait} alt={lang === 'en' ? 'Portrait of Cora Oudin' : 'Portrait de Cora Oudin'} widths={[320, 560]} sizes="(max-width: 860px) 60vw, 22vw" />
+    </figure>
+    <div class="block-body prose">
+      <p class="lead">{first}</p>
+      {rest.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <Block heading={t.about.whatTitle}>
+    <dl class="defs">
+      {
+        t.about.what.map((w) => (
+          <div>
+            <dt>{w.term}</dt>
+            <dd>{w.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Block>
+
+  <Block heading={t.about.languagesTitle}>
+    <p>{languages[lang].map((l) => `${l.name}, ${l.level}`).join(' · ')}</p>
+  </Block>
+</Base>

@@ -1,0 +1,15 @@
+---
+// A section with its heading in the left margin, like a printed report.
+interface Props {
+  heading: string;
+  id?: string;
+}
+const { heading, id } = Astro.props;
+---
+
+<section class="wrap block" id={id}>
+  <h2 class="block-heading">{heading}</h2>
+  <div class="block-body">
+    <slot />
+  </div>
+</section>

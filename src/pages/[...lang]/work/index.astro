@@ -1,0 +1,41 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import { ui, folio, caseStudies } from '../../../content/site';
+import { href, langPaths } from '../../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<Base lang={lang} path="work/" title={t.work.title} description={t.work.description} section="work">
+  <PageHead title={t.work.title} folio={folio.work} lead={t.work.intro} />
+
+  <section class="wrap">
+    <div class="index-cols" aria-hidden="true">
+      <span>{t.work.cols.no}</span>
+      <span>{t.work.cols.project}</span>
+      <span>{t.work.cols.sector}</span>
+      <span>{t.work.cols.year}</span>
+    </div>
+    <ol class="index index-full">
+      {
+        caseStudies[lang].map((c) => (
+          <li>
+            <a href={href(lang, `work/${c.slug}/`)}>
+              <span class="index-no">{c.no}</span>
+              <span class="index-title">
+                {c.title}
+                <span class="index-sub">{c.company}</span>
+              </span>
+              <span class="index-meta">{c.sector}</span>
+              <span class="index-year">{c.years}</span>
+            </a>
+            <p class="index-summary">{c.summary}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Base>

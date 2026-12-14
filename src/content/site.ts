@@ -2,6 +2,7 @@
 // Edit here: every page reads from this file.
 
 export type Lang = 'en' | 'fr';
+export const langs: Lang[] = ['en', 'fr'];
 
 export const profile = {
   name: 'Cora Oudin',
@@ -10,205 +11,230 @@ export const profile = {
   phone: '+1 (904) 662-9355',
   phoneHref: 'tel:+19046629355',
   linkedin: 'https://www.linkedin.com/in/coraline-oudin/',
+  linkedinLabel: 'linkedin.com/in/coraline-oudin',
   resume: 'Cora_Oudin_Resume.pdf',
+};
+
+export type Section = 'home' | 'about' | 'work' | 'experience' | 'contact';
+
+// Logical path of each page (the French version lives under /fr/).
+export const sectionPath: Record<Section, string> = {
+  home: '',
+  about: 'about/',
+  work: 'work/',
+  experience: 'experience/',
+  contact: 'contact/',
+};
+
+// Page numbers, like the folios of a printed portfolio.
+export const folio: Record<Section, string> = {
+  home: '01',
+  about: '02',
+  work: '03',
+  experience: '04',
+  contact: '05',
 };
 
 export const ui = {
   en: {
-    meta: {
-      title: 'Cora Oudin · Marketing & Project Manager',
+    siteTitle: 'Cora Oudin, marketing & communications',
+    nav: { home: 'Home', about: 'About', work: 'Work', experience: 'Experience', contact: 'Contact' },
+    switchLang: 'Français',
+    skip: 'Skip to content',
+    page: 'p.',
+    footerTag: 'Portfolio',
+    resumeLink: 'Résumé (PDF)',
+    home: {
       description:
-        'Cora Oudin, marketing and communications project manager. 360° strategies, project coordination and social media, from the French Riviera to Jacksonville, FL.',
+        'Cora Oudin, marketing and communications project manager based in Jacksonville, Florida.',
+      standfirst: 'Marketing and communications project manager, based in Jacksonville, Florida.',
+      intro: [
+        'I spent three years in agencies on the French Riviera, building communication strategies for clients in hospitality and managing social media for eight brands at a time. Since 2026 I have been working in the United States, for a nonprofit in Jacksonville.',
+        'This portfolio collects a few of those projects, my background, and how to reach me.',
+      ],
+      contents: 'Contents',
+      recent: 'Selected work',
+      photoCaption: 'Cora Oudin',
     },
-    nav: { about: 'About', work: 'Work', experience: 'Experience', contact: 'Contact' },
-    switchLang: 'FR',
-    switchLangLabel: 'Voir le site en français',
-    hero: {
-      eyebrow: 'Marketing Strategy · Project Management · Communications',
-      role: 'Marketing & Project Manager',
-      lede: 'I turn marketing goals into clear strategies and well-run projects, from the first audit to the final campaign.',
-      location: 'French Riviera → Jacksonville, FL',
-      ctaWork: 'See my work',
-      ctaResume: 'Download résumé',
-      photoAlt: 'Portrait of Cora Oudin',
-    },
-    figures: [
-      { value: '8', label: 'client accounts managed at the same time' },
-      { value: '360°', label: 'communication strategies, digital & print' },
-      { value: '3+', label: 'years in agency & client-side roles' },
-      { value: 'FR · EN', label: 'bilingual, international perspective' },
-    ],
     about: {
-      kicker: 'About me',
-      title: 'Strategy on paper, <em>details in motion</em>',
+      title: 'About',
+      description: 'Who Cora Oudin is and what she does.',
       paragraphs: [
-        "Hi, I'm Coraline, Cora for short. I'm a French marketing and communications professional, now based in Jacksonville, Florida.",
-        "I hold a Master's degree in Marketing & Communications Management from ESCCOM, and spent the past few years agency-side on the French Riviera: building 360° strategies for hospitality clients, running social media for eight brands at once, and coordinating projects from the first brief to launch day.",
-        'What I enjoy most is the in-between: turning research and audits into recommendations a client can act on, then keeping calendars, people and details moving until it ships.',
+        'I’m Coraline Oudin, Cora for short. I’m French, I studied marketing and communications at ESCCOM (bachelor’s in 2023, master’s in 2025), and I now live in Jacksonville, Florida.',
+        'Most of my work so far has been on the agency side. At Com’ d’Azur I worked on 360° strategies for clients in tourism and hospitality: audits, competitive research and recommendations, then the calendars and materials that put them into practice. Before that, at Virage Media, I ran the social media accounts of eight clients at once, from a real-estate agency to a psychology practice.',
+        'I like both halves of the job: doing the research and writing the recommendation, then keeping the project on schedule once it has been approved.',
+        'Since 2026 I have been supporting marketing and communications at Operation Lifeline, a Jacksonville nonprofit that works with veterans and community initiatives.',
       ],
-    },
-    process: {
-      kicker: 'How I work',
-      title: 'Four steps, <em>no guesswork</em>',
-      steps: [
-        { title: 'Audit', text: 'Market, competitive and brand audits to understand where things really stand.' },
-        { title: 'Strategy', text: 'Positioning and actionable recommendations, presented clearly to decision-makers.' },
-        { title: 'Plan', text: 'Editorial strategies, communication calendars and campaign roadmaps.' },
-        { title: 'Deliver & measure', text: 'Coordinating teams, partners and content through launch, then tracking performance.' },
+      whatTitle: 'What I do',
+      what: [
+        { term: 'Marketing strategy', text: 'Marketing audits, market and competitive research, brand positioning, strategic recommendations.' },
+        { term: 'Project coordination', text: 'Planning, communication calendars, follow-up with clients, leadership and partners, from brief to delivery.' },
+        { term: 'Communications', text: '360° communication plans, editorial strategy, digital and print materials.' },
+        { term: 'Social media', text: 'Content calendars, community management, moderation, performance monitoring, influencer campaigns.' },
       ],
+      languagesTitle: 'Languages',
+      photoCaption: 'Cora Oudin',
     },
     work: {
-      kicker: 'Selected work',
-      title: 'Case <em>studies</em>',
-      read: 'Read the case study',
-    },
-    experience: {
-      kicker: 'Experience',
-      title: 'Where I have <em>worked</em>',
-      caseLink: 'Case study',
-    },
-    skills: {
-      kicker: 'Skills',
-      title: 'Expertise & <em>toolbox</em>',
-      expertise: 'Expertise',
-      tools: 'Tools',
-      education: 'Education',
-      languages: 'Languages',
-    },
-    contact: {
-      kicker: 'Contact',
-      title: "Let's <em>talk</em>",
-      text: "Have a project, a role or a question? I'd love to hear from you.",
-      email: 'Email',
-      phone: 'Phone',
-      linkedin: 'LinkedIn',
-      resume: 'Download my résumé (PDF)',
+      title: 'Work',
+      description: 'Selected projects by Cora Oudin.',
+      intro: 'Three projects from the past four years, in France and in the United States.',
+      cols: { no: 'No.', project: 'Project', sector: 'Sector', year: 'Years' },
     },
     caseStudy: {
-      back: 'Back to all work',
+      back: 'All work',
       role: 'Role',
       period: 'Period',
       location: 'Location',
       sector: 'Sector',
       context: 'Context',
-      mission: 'My role',
-      approach: 'Approach',
+      mission: 'What I did',
       deliverables: 'Deliverables',
-      gallery: 'Gallery',
-      visualSoon: 'Visual coming soon',
-      next: 'Next case study',
-      contactCta: 'Work with me',
-    },
-    footer: 'Designed for Cora, with love.',
-  },
-  fr: {
-    meta: {
-      title: 'Cora Oudin · Chef de projet marketing',
-      description:
-        'Cora Oudin, cheffe de projet marketing et communication. Stratégies 360°, coordination de projets et réseaux sociaux, de la Côte d’Azur à Jacksonville (Floride).',
-    },
-    nav: { about: 'À propos', work: 'Projets', experience: 'Parcours', contact: 'Contact' },
-    switchLang: 'EN',
-    switchLangLabel: 'View the site in English',
-    hero: {
-      eyebrow: 'Stratégie marketing · Gestion de projet · Communication',
-      role: 'Cheffe de projet marketing & communication',
-      lede: 'Je transforme des objectifs marketing en stratégies claires et en projets bien menés, du premier audit à la dernière campagne.',
-      location: 'Côte d’Azur → Jacksonville, Floride',
-      ctaWork: 'Voir mes projets',
-      ctaResume: 'Télécharger mon CV',
-      photoAlt: 'Portrait de Cora Oudin',
-    },
-    figures: [
-      { value: '8', label: 'comptes clients gérés en simultané' },
-      { value: '360°', label: 'stratégies de communication, digital & print' },
-      { value: '3+', label: 'ans en agence et côté client' },
-      { value: 'FR · EN', label: 'bilingue, regard international' },
-    ],
-    about: {
-      kicker: 'À propos',
-      title: 'La stratégie sur le papier, <em>les détails en mouvement</em>',
-      paragraphs: [
-        'Bonjour, je suis Coraline, Cora pour faire court. Professionnelle française du marketing et de la communication, je vis aujourd’hui à Jacksonville, en Floride.',
-        'Diplômée d’un Master en Management du Marketing et de la Communication (ESCCOM), j’ai passé ces dernières années en agence sur la Côte d’Azur : stratégies 360° pour des clients de l’hôtellerie, réseaux sociaux de huit marques en parallèle, et coordination de projets du premier brief au jour du lancement.',
-        'Ce que je préfère, c’est l’entre-deux : transformer recherches et audits en recommandations concrètes, puis faire avancer les plannings, les équipes et les détails jusqu’à la livraison.',
-      ],
-    },
-    process: {
-      kicker: 'Ma méthode',
-      title: 'Quatre étapes, <em>zéro improvisation</em>',
-      steps: [
-        { title: 'Auditer', text: 'Audits de marché, de concurrence et de marque pour comprendre la situation réelle.' },
-        { title: 'Recommander', text: 'Positionnement et recommandations actionnables, présentés clairement aux décideurs.' },
-        { title: 'Planifier', text: 'Stratégies éditoriales, calendriers de communication et feuilles de route de campagne.' },
-        { title: 'Déployer & mesurer', text: 'Coordination des équipes, partenaires et contenus jusqu’au lancement, puis suivi des performances.' },
-      ],
-    },
-    work: {
-      kicker: 'Projets choisis',
-      title: 'Études de <em>cas</em>',
-      read: 'Lire l’étude de cas',
+      figures: 'Figures',
+      fig: 'Fig.',
+      visualSoon: 'Visual to come',
+      next: 'Next project',
     },
     experience: {
-      kicker: 'Parcours',
-      title: 'Mes <em>expériences</em>',
-      caseLink: 'Étude de cas',
-    },
-    skills: {
-      kicker: 'Compétences',
-      title: 'Expertise & <em>outils</em>',
-      expertise: 'Expertise',
-      tools: 'Outils',
-      education: 'Formation',
-      languages: 'Langues',
+      title: 'Experience',
+      description: 'Career, education and skills of Cora Oudin.',
+      intro: 'The short version of my résumé. The full one is available as a PDF.',
+      download: 'Download the résumé (PDF)',
+      work: 'Experience',
+      education: 'Education',
+      skills: 'Skills',
+      tools: 'Tools',
+      languages: 'Languages',
+      seeProject: 'See the project',
     },
     contact: {
-      kicker: 'Contact',
-      title: 'Parlons-<em>en</em>',
-      text: 'Un projet, un poste ou une question ? Écrivez-moi, je serai ravie d’échanger.',
+      title: 'Contact',
+      description: 'How to reach Cora Oudin.',
+      intro: 'The easiest way to reach me is by email.',
       email: 'Email',
-      phone: 'Téléphone',
+      phone: 'Phone',
       linkedin: 'LinkedIn',
-      resume: 'Télécharger mon CV (PDF, en anglais)',
+      based: 'Based in',
+      basedValue: 'Jacksonville, Florida',
+      resume: 'Résumé',
+      resumeValue: 'Download (PDF)',
+    },
+    notFound: {
+      title: 'Page not found',
+      text: 'This page does not exist, or no longer does.',
+      back: 'Back to the home page',
+    },
+  },
+  fr: {
+    siteTitle: 'Cora Oudin, marketing & communication',
+    nav: { home: 'Accueil', about: 'À propos', work: 'Projets', experience: 'Parcours', contact: 'Contact' },
+    switchLang: 'English',
+    skip: 'Aller au contenu',
+    page: 'p.',
+    footerTag: 'Portfolio',
+    resumeLink: 'CV (PDF)',
+    home: {
+      description:
+        'Cora Oudin, cheffe de projet marketing et communication basée à Jacksonville, en Floride.',
+      standfirst: 'Cheffe de projet marketing et communication, basée à Jacksonville, en Floride.',
+      intro: [
+        'J’ai passé trois ans en agence sur la Côte d’Azur, à construire des stratégies de communication pour des clients de l’hôtellerie et à gérer les réseaux sociaux de huit marques à la fois. Depuis 2026, je travaille aux États-Unis, pour une association de Jacksonville.',
+        'Ce portfolio rassemble quelques-uns de ces projets, mon parcours et mes coordonnées.',
+      ],
+      contents: 'Sommaire',
+      recent: 'Quelques projets',
+      photoCaption: 'Cora Oudin',
+    },
+    about: {
+      title: 'À propos',
+      description: 'Qui est Cora Oudin et ce qu’elle fait.',
+      paragraphs: [
+        'Je m’appelle Coraline Oudin, Cora pour faire court. Je suis française, j’ai étudié le marketing et la communication à l’ESCCOM (bachelor en 2023, master en 2025) et je vis aujourd’hui à Jacksonville, en Floride.',
+        'J’ai surtout travaillé en agence. Chez Com’ d’Azur, j’ai participé à des stratégies 360° pour des clients du tourisme et de l’hôtellerie : audits, veille concurrentielle et recommandations, puis les calendriers et supports qui les mettent en œuvre. Avant cela, chez Virage Media, je gérais les réseaux sociaux de huit clients en parallèle, d’une agence immobilière à un cabinet de psychologie.',
+        'J’aime les deux moitiés du métier : faire la recherche et écrire la recommandation, puis tenir le planning une fois le projet validé.',
+        'Depuis 2026, j’accompagne le marketing et la communication d’Operation Lifeline, une association de Jacksonville qui soutient les vétérans et des initiatives locales.',
+      ],
+      whatTitle: 'Ce que je fais',
+      what: [
+        { term: 'Stratégie marketing', text: 'Audits marketing, études de marché et de concurrence, positionnement de marque, recommandations stratégiques.' },
+        { term: 'Coordination de projets', text: 'Planification, calendriers de communication, suivi avec les clients, la direction et les partenaires, du brief à la livraison.' },
+        { term: 'Communication', text: 'Plans de communication 360°, stratégie éditoriale, supports digitaux et print.' },
+        { term: 'Réseaux sociaux', text: 'Calendriers de contenus, community management, modération, suivi des performances, campagnes d’influence.' },
+      ],
+      languagesTitle: 'Langues',
+      photoCaption: 'Cora Oudin',
+    },
+    work: {
+      title: 'Projets',
+      description: 'Une sélection de projets de Cora Oudin.',
+      intro: 'Trois projets des quatre dernières années, en France et aux États-Unis.',
+      cols: { no: 'N°', project: 'Projet', sector: 'Secteur', year: 'Années' },
     },
     caseStudy: {
-      back: 'Retour aux projets',
+      back: 'Tous les projets',
       role: 'Poste',
       period: 'Période',
       location: 'Lieu',
       sector: 'Secteur',
       context: 'Contexte',
-      mission: 'Mon rôle',
-      approach: 'Démarche',
+      mission: 'Ce que j’ai fait',
       deliverables: 'Livrables',
-      gallery: 'Galerie',
+      figures: 'Visuels',
+      fig: 'Fig.',
       visualSoon: 'Visuel à venir',
-      next: 'Étude de cas suivante',
-      contactCta: 'Travailler ensemble',
+      next: 'Projet suivant',
     },
-    footer: 'Conçu pour Cora, avec amour.',
+    experience: {
+      title: 'Parcours',
+      description: 'Parcours, formation et compétences de Cora Oudin.',
+      intro: 'La version courte de mon CV. La version complète est disponible en PDF (en anglais).',
+      download: 'Télécharger le CV (PDF)',
+      work: 'Expériences',
+      education: 'Formation',
+      skills: 'Compétences',
+      tools: 'Outils',
+      languages: 'Langues',
+      seeProject: 'Voir le projet',
+    },
+    contact: {
+      title: 'Contact',
+      description: 'Comment joindre Cora Oudin.',
+      intro: 'Le plus simple pour me joindre, c’est par email.',
+      email: 'Email',
+      phone: 'Téléphone',
+      linkedin: 'LinkedIn',
+      based: 'Basée à',
+      basedValue: 'Jacksonville, Floride',
+      resume: 'CV',
+      resumeValue: 'Télécharger (PDF)',
+    },
+    notFound: {
+      title: 'Page introuvable',
+      text: 'Cette page n’existe pas, ou plus.',
+      back: 'Retour à l’accueil',
+    },
   },
 } as const;
 
 type Localized<T> = Record<Lang, T>;
 
-export const expertise: Localized<string[]> = {
+export const skills: Localized<string[]> = {
   en: [
-    'Marketing Strategy & Planning',
-    'Project Coordination',
-    'Client Relationship Support',
-    'Marketing Audits & Strategic Recommendations',
-    '360° Communications',
-    'Brand Positioning',
-    'Campaign Coordination',
-    'Digital Content Strategy',
-    'Performance Reporting',
+    'Marketing strategy and planning',
+    'Project coordination',
+    'Client relationship support',
+    'Marketing audits and strategic recommendations',
+    '360° communications',
+    'Brand positioning',
+    'Campaign coordination',
+    'Digital content strategy',
+    'Performance reporting',
   ],
   fr: [
-    'Stratégie & planification marketing',
+    'Stratégie et planification marketing',
     'Coordination de projets',
     'Relation client',
-    'Audits marketing & recommandations stratégiques',
+    'Audits marketing et recommandations stratégiques',
     'Communication 360°',
     'Positionnement de marque',
     'Coordination de campagnes',
@@ -217,40 +243,40 @@ export const expertise: Localized<string[]> = {
   ],
 };
 
-export const tools: Localized<{ group: string; items: string[] }[]> = {
+export const tools: Localized<{ group: string; items: string }[]> = {
   en: [
-    { group: 'Design & content', items: ['Canva', 'Adobe Creative Suite', 'CapCut'] },
-    { group: 'Social media', items: ['Meta Business Suite', 'TikTok', 'YouTube'] },
-    { group: 'Websites', items: ['WordPress', 'Wix'] },
-    { group: 'Project management', items: ['Microsoft Office', 'Notion'] },
+    { group: 'Design and content', items: 'Canva, Adobe Creative Suite, CapCut' },
+    { group: 'Social media', items: 'Meta Business Suite, TikTok, YouTube' },
+    { group: 'Websites', items: 'WordPress, Wix' },
+    { group: 'Productivity', items: 'Microsoft Office, Notion' },
   ],
   fr: [
-    { group: 'Design & contenu', items: ['Canva', 'Adobe Creative Suite', 'CapCut'] },
-    { group: 'Réseaux sociaux', items: ['Meta Business Suite', 'TikTok', 'YouTube'] },
-    { group: 'Sites web', items: ['WordPress', 'Wix'] },
-    { group: 'Gestion de projet', items: ['Microsoft Office', 'Notion'] },
+    { group: 'Design et contenu', items: 'Canva, Adobe Creative Suite, CapCut' },
+    { group: 'Réseaux sociaux', items: 'Meta Business Suite, TikTok, YouTube' },
+    { group: 'Sites web', items: 'WordPress, Wix' },
+    { group: 'Productivité', items: 'Microsoft Office, Notion' },
   ],
 };
 
 export const education: Localized<{ degree: string; school: string; year: string }[]> = {
   en: [
-    { degree: "Master's in Marketing & Communications Management", school: 'ESCCOM', year: '2025' },
-    { degree: "Bachelor's in Marketing & Communications", school: 'ESCCOM', year: '2023' },
+    { degree: 'Master’s degree in Marketing and Communications Management', school: 'ESCCOM', year: '2025' },
+    { degree: 'Bachelor’s degree in Marketing and Communications', school: 'ESCCOM', year: '2023' },
   ],
   fr: [
-    { degree: 'Master Management du Marketing et de la Communication', school: 'ESCCOM', year: '2025' },
-    { degree: 'Bachelor Marketing et Communication', school: 'ESCCOM', year: '2023' },
+    { degree: 'Master Management du marketing et de la communication', school: 'ESCCOM', year: '2025' },
+    { degree: 'Bachelor Marketing et communication', school: 'ESCCOM', year: '2023' },
   ],
 };
 
 export const languages: Localized<{ name: string; level: string }[]> = {
   en: [
-    { name: 'French', level: 'Native' },
-    { name: 'English', level: 'Working proficiency' },
+    { name: 'French', level: 'native' },
+    { name: 'English', level: 'working proficiency' },
   ],
   fr: [
-    { name: 'Français', level: 'Langue maternelle' },
-    { name: 'Anglais', level: 'Courant professionnel' },
+    { name: 'Français', level: 'langue maternelle' },
+    { name: 'Anglais', level: 'courant professionnel' },
   ],
 };
 
@@ -259,7 +285,7 @@ export type Experience = {
   role: string;
   period: string;
   location: string;
-  text: string;
+  points: string[];
   caseSlug?: string;
 };
 
@@ -267,81 +293,113 @@ export const experience: Localized<Experience[]> = {
   en: [
     {
       company: 'Operation Lifeline',
-      role: 'Marketing, Communications & Administrative Support',
-      period: '2026 – Present',
-      location: 'Jacksonville, FL',
-      text: 'Marketing, digital content and website projects for a nonprofit supporting veterans and community initiatives.',
+      role: 'Marketing, Communications and Administrative Support',
+      period: '2026 – present',
+      location: 'Jacksonville, Florida',
+      points: [
+        'Support marketing and administrative work for a nonprofit focused on veterans and community initiatives.',
+        'Contribute to digital content, website projects and communication materials, with leadership and partners.',
+      ],
       caseSlug: 'operation-lifeline',
     },
     {
       company: 'AMC Cape Grace',
-      role: 'Guest Services & Operations Coordinator',
-      period: 'Jul 2025 – Sep 2025',
+      role: 'Guest Services and Operations Coordinator',
+      period: 'Jul. – Sep. 2025',
       location: 'Saint-Raphaël, France',
-      text: 'Point of contact between clients, crews and staff: reservations, scheduling and last-minute changes in a fast-paced season.',
+      points: [
+        'Handled guest inquiries, reservations, scheduling and day-to-day operational requests.',
+        'Point of contact between clients, crews and administrative staff, including last-minute changes.',
+      ],
     },
     {
       company: 'Com’ d’Azur',
-      role: 'Junior Marketing & Communications Project Manager',
-      period: 'Oct 2023 – Oct 2025',
+      role: 'Junior Marketing and Communications Project Manager',
+      period: 'Oct. 2023 – Oct. 2025',
       location: 'Saint-Raphaël, France',
-      text: '360° marketing and communications strategies, audits and client presentations; digital and print projects from planning to implementation.',
+      points: [
+        'Worked on 360° marketing and communications strategies for AMC Cape Grace (tourism, hospitality and services).',
+        'Marketing audits, competitive research and strategic analysis behind client recommendations.',
+        'Client meetings and strategy presentations alongside agency leadership.',
+        'Coordinated digital and print projects: editorial strategies, calendars, campaign materials.',
+        'Two-person team on a key account covering three businesses.',
+      ],
       caseSlug: 'com-dazur',
     },
     {
       company: 'Virage Media',
       role: 'Social Media Manager',
-      period: 'Sep 2022 – Sep 2023',
+      period: 'Sep. 2022 – Sep. 2023',
       location: 'Saint-Raphaël, France',
-      text: 'Eight client social media accounts managed simultaneously across real estate, construction, psychology and education.',
+      points: [
+        'Managed eight client accounts at the same time: real estate, construction, psychology and education.',
+        'Editorial strategies, content calendars and communication plans for each brand.',
+        'Community engagement, moderation, performance monitoring and influencer campaigns.',
+      ],
       caseSlug: 'virage-media',
     },
   ],
   fr: [
     {
       company: 'Operation Lifeline',
-      role: 'Marketing, communication & support administratif',
-      period: '2026 – Aujourd’hui',
+      role: 'Marketing, communication et support administratif',
+      period: '2026 – aujourd’hui',
       location: 'Jacksonville, Floride',
-      text: 'Marketing, contenus digitaux et projets web pour une association qui soutient les vétérans et des initiatives locales.',
+      points: [
+        'Soutien aux activités marketing et administratives d’une association dédiée aux vétérans et aux initiatives locales.',
+        'Contenus digitaux, projets web et supports de communication, avec la direction et les partenaires.',
+      ],
       caseSlug: 'operation-lifeline',
     },
     {
       company: 'AMC Cape Grace',
-      role: 'Coordinatrice accueil clients & opérations',
-      period: 'Juil. 2025 – Sept. 2025',
+      role: 'Coordinatrice accueil clients et opérations',
+      period: 'juil. – sept. 2025',
       location: 'Saint-Raphaël, France',
-      text: 'Interface entre clients, équipages et équipes administratives : réservations, plannings et imprévus en pleine saison.',
+      points: [
+        'Gestion des demandes clients, réservations, plannings et besoins opérationnels au quotidien.',
+        'Interface entre clients, équipages et équipes administratives, y compris pour les changements de dernière minute.',
+      ],
     },
     {
       company: 'Com’ d’Azur',
-      role: 'Cheffe de projet junior marketing & communication',
-      period: 'Oct. 2023 – Oct. 2025',
+      role: 'Cheffe de projet junior marketing et communication',
+      period: 'oct. 2023 – oct. 2025',
       location: 'Saint-Raphaël, France',
-      text: 'Stratégies marketing et communication 360°, audits et présentations clients ; projets digitaux et print de la planification à la mise en œuvre.',
+      points: [
+        'Stratégies marketing et communication 360° pour AMC Cape Grace (tourisme, hôtellerie et services).',
+        'Audits marketing, veille concurrentielle et analyses stratégiques à l’appui des recommandations.',
+        'Réunions clients et présentations stratégiques aux côtés de la direction de l’agence.',
+        'Coordination de projets digitaux et print : stratégies éditoriales, calendriers, supports de campagne.',
+        'Binôme sur un compte clé regroupant trois entreprises.',
+      ],
       caseSlug: 'com-dazur',
     },
     {
       company: 'Virage Media',
       role: 'Social Media Manager',
-      period: 'Sept. 2022 – Sept. 2023',
+      period: 'sept. 2022 – sept. 2023',
       location: 'Saint-Raphaël, France',
-      text: 'Huit comptes clients gérés en simultané : immobilier, construction, psychologie et éducation.',
+      points: [
+        'Gestion de huit comptes clients en parallèle : immobilier, construction, psychologie et éducation.',
+        'Stratégies éditoriales, calendriers de contenus et plans de communication pour chaque marque.',
+        'Animation de communauté, modération, suivi des performances et campagnes d’influence.',
+      ],
       caseSlug: 'virage-media',
     },
   ],
 };
 
-// Case studies. To add a real visual to a gallery slot, drop the image in
-// public/work/ and set `image: 'work/your-file.jpg'` on that slot.
-export type Visual = { label: string; image?: string; wide?: boolean };
+// Case studies. To add a real visual, drop the image in public/work/ and set
+// `image: 'work/your-file.jpg'` on the matching slot (in both languages).
+export type Visual = { label: string; image?: string };
 
 export type CaseStudy = {
   slug: string;
-  index: string;
+  no: string;
   company: string;
-  client?: string;
   title: string;
+  years: string;
   summary: string;
   role: string;
   period: string;
@@ -349,9 +407,8 @@ export type CaseStudy = {
   sector: string;
   context: string[];
   mission: string[];
-  approach: { title: string; text: string }[];
   deliverables: string[];
-  note?: { title: string; text: string };
+  afterword?: string;
   visuals: Visual[];
 };
 
@@ -359,77 +416,64 @@ export const caseStudies: Localized<CaseStudy[]> = {
   en: [
     {
       slug: 'com-dazur',
-      index: '01',
+      no: '1',
       company: 'Com’ d’Azur',
-      client: 'AMC Cape Grace',
-      title: 'A 360° strategy for a hospitality brand',
+      title: '360° strategy for AMC Cape Grace',
+      years: '2023 – 2025',
       summary:
-        'Two years at a Riviera communications agency, from marketing audits to the presentation and rollout of a 360° strategy for a client in tourism and hospitality.',
-      role: 'Junior Marketing & Communications Project Manager',
-      period: 'Oct 2023 – Oct 2025',
+        'Two years at a communications agency in Saint-Raphaël, working on the marketing and communications strategy of a client in tourism and hospitality.',
+      role: 'Junior Marketing and Communications Project Manager',
+      period: 'Oct. 2023 – Oct. 2025',
       location: 'Saint-Raphaël, France',
-      sector: 'Tourism, hospitality & services',
+      sector: 'Tourism, hospitality and services',
       context: [
-        'Com’ d’Azur is a marketing and communications agency in Saint-Raphaël, on the French Riviera. One of its clients, AMC Cape Grace, works across tourism, hospitality and services, and needed a communications strategy that held together on every channel.',
-        'Alongside it, I worked in a two-person team on a key account spanning three businesses: one relationship, three brands, and a single plan to keep them all moving.',
+        'Com’ d’Azur is a marketing and communications agency in Saint-Raphaël, on the French Riviera. One of its clients, AMC Cape Grace, works in tourism, hospitality and services, and needed a communication strategy that was consistent across digital and print.',
+        'At the same agency I also worked, in a team of two, on a key account that covered three businesses.',
       ],
       mission: [
-        'Contributed to building and presenting 360° marketing and communications strategies for AMC Cape Grace.',
-        'Ran marketing audits, competitive research and strategic analysis to ground every recommendation.',
-        'Took part in client meetings and strategy presentations, working closely with agency leadership from planning to implementation.',
+        'Helped build and present 360° marketing and communications strategies for AMC Cape Grace.',
+        'Ran marketing audits, competitive research and strategic analysis to support the recommendations.',
+        'Took part in client meetings and strategy presentations with the agency’s leadership, from planning to implementation.',
         'Coordinated digital and print projects: editorial strategies, communication calendars and campaign materials.',
-      ],
-      approach: [
-        { title: 'Audit & research', text: 'Brand, market and competitor review to find where the client stood and where the openings were.' },
-        { title: 'Recommendations', text: 'Turning findings into a clear, actionable 360° strategy and presenting it to the client.' },
-        { title: 'Planning', text: 'Editorial lines and communication calendars across digital and print.' },
-        { title: 'Execution', text: 'Coordinating content, suppliers and deadlines through to campaign delivery.' },
       ],
       deliverables: [
         'Marketing audits',
-        'Competitive analysis',
-        '360° strategy decks',
+        'Competitive analyses',
+        'Strategy presentations',
         'Editorial strategies',
         'Communication calendars',
-        'Digital & print campaign materials',
+        'Digital and print campaign materials',
       ],
-      note: {
-        title: 'Seeing both sides',
-        text: 'In summer 2025 I joined AMC Cape Grace directly as Guest Services & Operations Coordinator: a rare chance to see, from the inside, the brand I had been helping to position.',
-      },
+      afterword:
+        'In the summer of 2025 I joined AMC Cape Grace directly, as Guest Services and Operations Coordinator, and saw from the inside the brand I had been working on.',
       visuals: [
-        { label: 'Strategy presentation', wide: true },
+        { label: 'Strategy presentation' },
         { label: 'Print campaign' },
         { label: 'Social media content' },
-        { label: 'Communication calendar', wide: true },
+        { label: 'Communication calendar' },
       ],
     },
     {
       slug: 'virage-media',
-      index: '02',
+      no: '2',
       company: 'Virage Media',
-      title: 'Eight brands, one editorial engine',
+      title: 'Social media for eight clients',
+      years: '2022 – 2023',
       summary:
-        'Running social media for eight clients at the same time, each with its own voice, audience and calendar, across four very different industries.',
+        'One year managing the social media accounts of eight clients at the same time, in real estate, construction, psychology and education.',
       role: 'Social Media Manager',
-      period: 'Sep 2022 – Sep 2023',
+      period: 'Sep. 2022 – Sep. 2023',
       location: 'Saint-Raphaël, France',
-      sector: 'Real estate, construction, psychology & education',
+      sector: 'Real estate, construction, psychology, education',
       context: [
-        'Virage Media manages social media for businesses in very different fields. A real-estate agency, a construction company, a psychology practice and a school do not speak the same way, nor to the same people.',
-        'The challenge: give each account its own editorial line while keeping the whole portfolio on schedule.',
+        'Virage Media manages social media for local businesses in very different fields. A real-estate agency, a construction company, a psychology practice and a school do not address the same people, or in the same way.',
+        'Each account needed its own editorial line, and all eight had to stay on schedule.',
       ],
       mission: [
-        'Managed a portfolio of 8 client social media accounts simultaneously.',
-        'Developed editorial strategies, content calendars and brand-specific communication plans.',
-        'Supported community engagement, content moderation and performance monitoring.',
+        'Managed a portfolio of eight client accounts at the same time.',
+        'Wrote editorial strategies, content calendars and communication plans for each brand.',
+        'Handled community engagement, content moderation and performance monitoring.',
         'Took part in influencer marketing campaigns.',
-      ],
-      approach: [
-        { title: 'One voice per brand', text: 'An editorial line and tone defined for each client, based on its audience and goals.' },
-        { title: 'Shared calendars', text: 'Content calendars that keep eight accounts publishing on time.' },
-        { title: 'Community', text: 'Engagement and moderation to keep every account active and safe.' },
-        { title: 'Monitoring', text: 'Following performance to adjust content and report to clients.' },
       ],
       deliverables: [
         'Editorial strategies',
@@ -439,128 +483,99 @@ export const caseStudies: Localized<CaseStudy[]> = {
         'Performance monitoring',
         'Influencer campaigns',
       ],
-      note: {
-        title: 'What it taught me',
-        text: 'Juggling eight brands is project management in miniature: clear calendars, sharp priorities and consistent quality under deadline.',
-      },
       visuals: [
-        { label: 'Instagram feed', wide: true },
-        { label: 'Short-form video' },
+        { label: 'Instagram feed' },
+        { label: 'Short video' },
         { label: 'Content calendar' },
-        { label: 'Influencer campaign', wide: true },
+        { label: 'Influencer campaign' },
       ],
     },
     {
       slug: 'operation-lifeline',
-      index: '03',
+      no: '3',
       company: 'Operation Lifeline',
-      title: 'Communications with purpose',
+      title: 'Communications for a nonprofit',
+      years: '2026 –',
       summary:
-        'Supporting marketing, digital content and website projects for a Jacksonville nonprofit dedicated to veterans and community initiatives.',
-      role: 'Marketing, Communications & Administrative Support',
-      period: '2026 – Present',
-      location: 'Jacksonville, FL',
-      sector: 'Nonprofit · veterans & community',
+        'Marketing, digital content and website projects for a Jacksonville nonprofit that supports veterans and community initiatives.',
+      role: 'Marketing, Communications and Administrative Support',
+      period: '2026 – present',
+      location: 'Jacksonville, Florida',
+      sector: 'Nonprofit, veterans and community',
       context: [
-        'Operation Lifeline is a nonprofit organization focused on supporting veterans and community initiatives in Jacksonville, Florida.',
-        'Like many nonprofits, it relies on clear, consistent communication to reach the people it serves and the partners who support it.',
+        'Operation Lifeline is a nonprofit organization in Jacksonville, Florida, that supports veterans and community initiatives.',
+        'It is my first position in the United States.',
       ],
       mission: [
-        'Support marketing and administrative activities for the organization.',
-        'Contribute to digital content, website-related projects and communication materials.',
-        'Work in coordination with organizational leadership and partners.',
-      ],
-      approach: [
-        { title: 'Listen', text: 'Understanding the mission, the audiences and the partners before producing anything.' },
-        { title: 'Create', text: 'Digital content and communication materials that stay true to the cause.' },
-        { title: 'Coordinate', text: 'Keeping leadership, partners and projects aligned day to day.' },
+        'Support the organization’s marketing and administrative work.',
+        'Contribute to digital content, website projects and communication materials.',
+        'Work with the organization’s leadership and its partners.',
       ],
       deliverables: ['Digital content', 'Website projects', 'Communication materials', 'Administrative coordination'],
-      note: {
-        title: 'A new chapter',
-        text: 'My first role in the United States: a new market, a new working language, and a cause worth communicating well.',
-      },
-      visuals: [
-        { label: 'Website', wide: true },
-        { label: 'Social media content' },
-        { label: 'Communication materials' },
-      ],
+      visuals: [{ label: 'Website' }, { label: 'Social media content' }, { label: 'Communication materials' }],
     },
   ],
   fr: [
     {
       slug: 'com-dazur',
-      index: '01',
+      no: '1',
       company: 'Com’ d’Azur',
-      client: 'AMC Cape Grace',
-      title: 'Une stratégie 360° pour une marque de l’hospitalité',
+      title: 'Stratégie 360° pour AMC Cape Grace',
+      years: '2023 – 2025',
       summary:
-        'Deux ans dans une agence de communication de la Côte d’Azur, des audits marketing à la présentation et au déploiement d’une stratégie 360° pour un client du tourisme et de l’hôtellerie.',
-      role: 'Cheffe de projet junior marketing & communication',
-      period: 'Oct. 2023 – Oct. 2025',
+        'Deux ans dans une agence de communication de Saint-Raphaël, sur la stratégie marketing et communication d’un client du tourisme et de l’hôtellerie.',
+      role: 'Cheffe de projet junior marketing et communication',
+      period: 'oct. 2023 – oct. 2025',
       location: 'Saint-Raphaël, France',
-      sector: 'Tourisme, hôtellerie & services',
+      sector: 'Tourisme, hôtellerie et services',
       context: [
-        'Com’ d’Azur est une agence de marketing et de communication basée à Saint-Raphaël. L’un de ses clients, AMC Cape Grace, intervient dans le tourisme, l’hôtellerie et les services, et avait besoin d’une stratégie de communication cohérente sur tous les canaux.',
-        'En parallèle, j’ai travaillé en binôme sur un compte clé regroupant trois entreprises : une seule relation client, trois marques, et un plan commun pour les faire avancer.',
+        'Com’ d’Azur est une agence de marketing et de communication installée à Saint-Raphaël. L’un de ses clients, AMC Cape Grace, intervient dans le tourisme, l’hôtellerie et les services, et avait besoin d’une stratégie de communication cohérente entre le digital et le print.',
+        'Dans la même agence, j’ai aussi travaillé en binôme sur un compte clé regroupant trois entreprises.',
       ],
       mission: [
         'Participation à l’élaboration et à la présentation de stratégies marketing et communication 360° pour AMC Cape Grace.',
-        'Audits marketing, veille concurrentielle et analyses stratégiques pour étayer chaque recommandation.',
-        'Participation aux réunions clients et présentations stratégiques, aux côtés de la direction de l’agence, de la planification à la mise en œuvre.',
+        'Audits marketing, veille concurrentielle et analyses stratégiques à l’appui des recommandations.',
+        'Participation aux réunions clients et présentations stratégiques avec la direction de l’agence, de la planification à la mise en œuvre.',
         'Coordination de projets digitaux et print : stratégies éditoriales, calendriers de communication et supports de campagne.',
-      ],
-      approach: [
-        { title: 'Audit & recherche', text: 'Analyse de la marque, du marché et de la concurrence pour situer le client et repérer les opportunités.' },
-        { title: 'Recommandations', text: 'Transformer les constats en une stratégie 360° claire et actionnable, présentée au client.' },
-        { title: 'Planification', text: 'Lignes éditoriales et calendriers de communication, digital et print.' },
-        { title: 'Exécution', text: 'Coordination des contenus, prestataires et délais jusqu’à la livraison des campagnes.' },
       ],
       deliverables: [
         'Audits marketing',
         'Analyses concurrentielles',
-        'Présentations stratégiques 360°',
+        'Présentations stratégiques',
         'Stratégies éditoriales',
         'Calendriers de communication',
-        'Supports de campagne digitaux & print',
+        'Supports de campagne digitaux et print',
       ],
-      note: {
-        title: 'Voir les deux côtés',
-        text: 'À l’été 2025, j’ai rejoint directement AMC Cape Grace comme coordinatrice accueil clients et opérations : l’occasion rare de vivre de l’intérieur la marque que j’avais aidé à positionner.',
-      },
+      afterword:
+        'À l’été 2025, j’ai rejoint AMC Cape Grace en direct, comme coordinatrice accueil clients et opérations, et découvert de l’intérieur la marque sur laquelle j’avais travaillé.',
       visuals: [
-        { label: 'Présentation stratégique', wide: true },
+        { label: 'Présentation stratégique' },
         { label: 'Campagne print' },
         { label: 'Contenus réseaux sociaux' },
-        { label: 'Calendrier de communication', wide: true },
+        { label: 'Calendrier de communication' },
       ],
     },
     {
       slug: 'virage-media',
-      index: '02',
+      no: '2',
       company: 'Virage Media',
-      title: 'Huit marques, une seule mécanique éditoriale',
+      title: 'Les réseaux sociaux de huit clients',
+      years: '2022 – 2023',
       summary:
-        'Gérer en parallèle les réseaux sociaux de huit clients, chacun avec sa voix, son audience et son calendrier, dans quatre secteurs très différents.',
+        'Un an à gérer en parallèle les réseaux sociaux de huit clients, dans l’immobilier, la construction, la psychologie et l’éducation.',
       role: 'Social Media Manager',
-      period: 'Sept. 2022 – Sept. 2023',
+      period: 'sept. 2022 – sept. 2023',
       location: 'Saint-Raphaël, France',
-      sector: 'Immobilier, construction, psychologie & éducation',
+      sector: 'Immobilier, construction, psychologie, éducation',
       context: [
-        'Virage Media gère les réseaux sociaux d’entreprises aux métiers très variés. Une agence immobilière, une entreprise du bâtiment, un cabinet de psychologie et une école ne parlent ni de la même façon, ni aux mêmes personnes.',
-        'L’enjeu : donner à chaque compte sa propre ligne éditoriale tout en tenant les délais de l’ensemble du portefeuille.',
+        'Virage Media gère les réseaux sociaux d’entreprises locales aux métiers très différents. Une agence immobilière, une entreprise du bâtiment, un cabinet de psychologie et une école ne s’adressent ni aux mêmes personnes, ni de la même façon.',
+        'Chaque compte avait besoin de sa propre ligne éditoriale, et les huit devaient tenir leurs délais.',
       ],
       mission: [
-        'Gestion simultanée d’un portefeuille de 8 comptes clients sur les réseaux sociaux.',
-        'Élaboration de stratégies éditoriales, de calendriers de contenus et de plans de communication propres à chaque marque.',
+        'Gestion d’un portefeuille de huit comptes clients en parallèle.',
+        'Rédaction des stratégies éditoriales, calendriers de contenus et plans de communication de chaque marque.',
         'Animation de communauté, modération des contenus et suivi des performances.',
         'Participation à des campagnes de marketing d’influence.',
-      ],
-      approach: [
-        { title: 'Une voix par marque', text: 'Ligne éditoriale et ton définis pour chaque client selon son audience et ses objectifs.' },
-        { title: 'Calendriers partagés', text: 'Des plannings de contenus pour que huit comptes publient à l’heure.' },
-        { title: 'Communauté', text: 'Animation et modération pour des comptes vivants et maîtrisés.' },
-        { title: 'Suivi', text: 'Analyse des performances pour ajuster les contenus et rendre compte aux clients.' },
       ],
       deliverables: [
         'Stratégies éditoriales',
@@ -570,52 +585,36 @@ export const caseStudies: Localized<CaseStudy[]> = {
         'Suivi des performances',
         'Campagnes d’influence',
       ],
-      note: {
-        title: 'Ce que j’en retiens',
-        text: 'Jongler avec huit marques, c’est de la gestion de projet en miniature : des plannings clairs, des priorités nettes et une qualité constante malgré les délais.',
-      },
       visuals: [
-        { label: 'Feed Instagram', wide: true },
+        { label: 'Feed Instagram' },
         { label: 'Vidéo courte' },
         { label: 'Calendrier de contenus' },
-        { label: 'Campagne d’influence', wide: true },
+        { label: 'Campagne d’influence' },
       ],
     },
     {
       slug: 'operation-lifeline',
-      index: '03',
+      no: '3',
       company: 'Operation Lifeline',
-      title: 'Communiquer pour une cause',
+      title: 'La communication d’une association',
+      years: '2026 –',
       summary:
-        'Soutien au marketing, aux contenus digitaux et aux projets web d’une association de Jacksonville engagée auprès des vétérans et des initiatives locales.',
-      role: 'Marketing, communication & support administratif',
-      period: '2026 – Aujourd’hui',
+        'Marketing, contenus digitaux et projets web pour une association de Jacksonville qui soutient les vétérans et des initiatives locales.',
+      role: 'Marketing, communication et support administratif',
+      period: '2026 – aujourd’hui',
       location: 'Jacksonville, Floride',
-      sector: 'Associatif · vétérans & communauté',
+      sector: 'Associatif, vétérans et communauté',
       context: [
-        'Operation Lifeline est une association à but non lucratif qui soutient les vétérans et des initiatives locales à Jacksonville, en Floride.',
-        'Comme beaucoup d’associations, elle a besoin d’une communication claire et régulière pour toucher les personnes qu’elle accompagne et les partenaires qui la soutiennent.',
+        'Operation Lifeline est une association à but non lucratif de Jacksonville, en Floride, qui soutient les vétérans et des initiatives locales.',
+        'C’est mon premier poste aux États-Unis.',
       ],
       mission: [
         'Soutien aux activités marketing et administratives de l’association.',
-        'Contribution aux contenus digitaux, aux projets liés au site web et aux supports de communication.',
-        'Coordination avec la direction de l’association et ses partenaires.',
-      ],
-      approach: [
-        { title: 'Écouter', text: 'Comprendre la mission, les publics et les partenaires avant de produire quoi que ce soit.' },
-        { title: 'Créer', text: 'Des contenus digitaux et des supports fidèles à la cause.' },
-        { title: 'Coordonner', text: 'Garder direction, partenaires et projets alignés au quotidien.' },
+        'Contribution aux contenus digitaux, aux projets web et aux supports de communication.',
+        'Travail avec la direction de l’association et ses partenaires.',
       ],
       deliverables: ['Contenus digitaux', 'Projets web', 'Supports de communication', 'Coordination administrative'],
-      note: {
-        title: 'Un nouveau chapitre',
-        text: 'Mon premier poste aux États-Unis : un nouveau marché, une nouvelle langue de travail, et une cause qui mérite d’être bien racontée.',
-      },
-      visuals: [
-        { label: 'Site web', wide: true },
-        { label: 'Contenus réseaux sociaux' },
-        { label: 'Supports de communication' },
-      ],
+      visuals: [{ label: 'Site web' }, { label: 'Contenus réseaux sociaux' }, { label: 'Supports de communication' }],
     },
   ],
 };

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { ui, folio, profile } from '../../content/site';
+import { url, langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = t.contact;
+---
+
+<Base lang={lang} path="contact/" title={c.title} description={c.description} section="contact">
+  <PageHead title={c.title} folio={folio.contact} lead={c.intro} />
+
+  <section class="wrap">
+    <dl class="contact-sheet">
+      <div><dt>{c.email}</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>
+      <div><dt>{c.phone}</dt><dd><a href={profile.phoneHref}>{profile.phone}</a></dd></div>
+      <div><dt>{c.linkedin}</dt><dd><a href={profile.linkedin} rel="noopener">{profile.linkedinLabel}</a></dd></div>
+      <div><dt>{c.based}</dt><dd>{c.basedValue}</dd></div>
+      <div><dt>{c.resume}</dt><dd><a href={url(profile.resume)} download>{c.resumeValue}</a></dd></div>
+    </dl>
+  </section>
+</Base>

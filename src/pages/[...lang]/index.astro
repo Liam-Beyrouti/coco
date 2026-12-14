@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Block from '../../components/Block.astro';
+import portrait from '../../assets/cora.webp';
+import { ui, caseStudies, folio, sectionPath, type Section } from '../../content/site';
+import { href, langPaths } from '../../lib/paths';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+const contents: Section[] = ['about', 'work', 'experience', 'contact'];
+---
+
+<Base lang={lang} path="" description={t.home.description} section="home">
+  <div class="wrap home">
+    <figure class="home-photo">
+      <Image src={portrait} alt="" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" loading="eager" fetchpriority="high" />
+    </figure>
+    <div class="home-text">
+      <h1 class="home-name">Cora Oudin</h1>
+      <p class="lead">{t.home.standfirst}</p>
+      {t.home.intro.map((p) => <p>{p}</p>)}
+
+      <h2 class="contents-title">{t.home.contents}</h2>
+      <ol class="contents">
+        {
+          contents.map((s) => (
+            <li>
+              <a href={href(lang, sectionPath[s])}>
+                <span>{t.nav[s]}</span>
+                <span class="leader" aria-hidden="true" />
+                <span class="contents-page">{folio[s]}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <Block heading={t.home.recent}>
+    <ol class="index">
+      {
+        caseStudies[lang].map((c) => (
+          <li>
+            <a href={href(lang, `work/${c.slug}/`)}>
+              <span class="index-no">{c.no}</span>
+              <span class="index-title">{c.title}</span>
+              <span class="index-meta">{c.company}</span>
+              <span class="index-year">{c.years}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </Block>
+</Base>
