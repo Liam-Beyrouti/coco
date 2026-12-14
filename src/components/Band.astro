@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 ---
 
 <section class="band" aria-label={ui[lang].home.bandLabel}>
-  <ul class="wrap band-list">
+  <ul class="wrap band-list" data-stagger="70">
     {
       band.map((b) => (
         <li>

@@ -28,10 +28,10 @@ const others = all.filter((o) => o.slug !== slug);
   <section class="page-hero">
     <div class="wrap">
       <Crumbs lang={lang} items={[{ label: t.nav.work, path: 'work/' }, { label: c.title }]} />
-      <p class="pill pill-static">{c.no} · {c.company}</p>
-      <h1 class="case-title">{c.title}</h1>
-      <p class="page-intro">{c.summary}</p>
-      <dl class="facts">
+      <p class="pill pill-static" data-reveal="pop">{c.no} · {c.company}</p>
+      <h1 class="case-title" data-reveal data-delay="100">{c.title}</h1>
+      <p class="page-intro" data-reveal data-delay="200">{c.summary}</p>
+      <dl class="facts" data-stagger="80" data-delay="250">
         <div><dt>{s.role}</dt><dd>{c.role}</dd></div>
         <div><dt>{s.period}</dt><dd>{c.period}</dd></div>
         <div><dt>{s.location}</dt><dd>{c.location}</dd></div>
@@ -41,8 +41,8 @@ const others = all.filter((o) => o.slug !== slug);
   </section>
 
   <section class="section section-tight">
-    <div class="wrap case-grid">
-      <div class="dark-box">
+    <div class="wrap case-grid" data-stagger="140">
+      <div class="dark-box case-box">
         <h2 class="box-title">{s.context}</h2>
         {c.context.map((p) => <p set:html={rich(lang, p)} />)}
       </div>
@@ -56,15 +56,15 @@ const others = all.filter((o) => o.slug !== slug);
 
   <section class="section section-tight">
     <div class="wrap">
-      <h2 class="label-title">{s.deliverables}</h2>
-      <ul class="pills">{c.deliverables.map((d) => <li class="pill pill-static pill-sand">{d}</li>)}</ul>
+      <h2 data-reveal class="label-title">{s.deliverables}</h2>
+      <ul class="pills" data-stagger="50">{c.deliverables.map((d) => <li class="pill pill-static pill-sand">{d}</li>)}</ul>
     </div>
   </section>
 
   <section class="section section-tight">
     <div class="wrap">
-      <h2 class="label-title">{s.gallery}</h2>
-      <div class="gallery">
+      <h2 data-reveal class="label-title">{s.gallery}</h2>
+      <div class="gallery" data-stagger="100">
         {
           c.visuals.map((v, n) => (
             <figure class="gallery-item">
@@ -84,8 +84,8 @@ const others = all.filter((o) => o.slug !== slug);
     c.afterword && (
       <section class="section section-tight">
         <div class="wrap">
-          <div class="dashed-box">
-            <h2 class="label-title">{s.afterword}</h2>
+          <div class="dashed-box" data-reveal>
+            <h2 data-reveal class="label-title">{s.afterword}</h2>
             <p set:html={rich(lang, c.afterword)} />
           </div>
         </div>
@@ -96,10 +96,10 @@ const others = all.filter((o) => o.slug !== slug);
   <section class="section section-sand">
     <div class="wrap">
       <div class="section-top">
-        <h2 class="mega mega-md">{s.others}</h2>
-        <a class="more" href={href(lang, 'work/')}>{t.home.workCta} <Icon name="arrow" size={16} /></a>
+        <h2 class="mega mega-md"><span class="mega-line"><span class="mega-inner">{s.others}</span></span></h2>
+        <a class="more" data-reveal href={href(lang, 'work/')}>{t.home.workCta} <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="pcards pcards-two">
+      <div class="pcards pcards-two" data-stagger="120">
         {others.map((o) => <ProjectCard lang={lang} c={o} tone={all.indexOf(o)} />)}
       </div>
     </div>

@@ -22,10 +22,10 @@ const h = t.home;
     <div class="wrap hero-grid">
       <div class="hero-text">
         <Mega as="h1" lines={['Cora', 'Oudin']} class="mega-xl" />
-        <p class="pill pill-static hero-pill">{h.pill}</p>
-        <ul class="hero-tags">{h.tags.map((tag) => <li>{tag}</li>)}</ul>
+        <p class="pill pill-static hero-pill" data-reveal="pop" data-delay="350">{h.pill}</p>
+        <ul class="hero-tags" data-stagger="80" data-delay="500">{h.tags.map((tag) => <li>{tag}</li>)}</ul>
       </div>
-      <figure class="photo hero-photo">
+      <figure class="photo hero-photo" data-reveal="photo" data-delay="150">
         <Image src={portrait} alt={h.photoAlt} widths={[420, 720]} sizes="(max-width: 860px) 90vw, 40vw" loading="eager" fetchpriority="high" />
         <span class="badge badge-square photo-badge-tr"><Icon name="heart" size={20} /></span>
       </figure>
@@ -38,12 +38,12 @@ const h = t.home;
     <div class="wrap intro-grid">
       <div class="intro-text">
         <Mega lines={h.introTitle} class="mega-lg" />
-        <div class="dark-box">
+        <div class="dark-box" data-reveal data-delay="150">
           <p set:html={rich(lang, h.intro)} />
         </div>
-        <a class="pill" href={href(lang, 'about/')}>{h.introCta} <Icon name="arrow" size={16} /></a>
+        <a class="pill" data-reveal="pop" data-delay="300" href={href(lang, 'about/')}>{h.introCta} <Icon name="arrow" size={16} /></a>
       </div>
-      <figure class="photo intro-photo">
+      <figure class="photo intro-photo" data-reveal="photo">
         <Image src={metPhoto} alt={h.metAlt} widths={[420, 720, 1000]} sizes="(max-width: 860px) 90vw, 40vw" />
         <span class="badge badge-dots photo-badge-tl"><Icon name="dots" size={16} /></span>
         <span class="badge badge-square badge-caramel photo-badge-br"><Icon name="thumb" size={20} /></span>
@@ -55,9 +55,9 @@ const h = t.home;
     <div class="wrap">
       <div class="section-top">
         <Mega lines={h.workTitle} class="mega-md" />
-        <a class="more" href={href(lang, 'work/')}>{h.workCta} <Icon name="arrow" size={16} /></a>
+        <a class="more" data-reveal href={href(lang, 'work/')}>{h.workCta} <Icon name="arrow" size={16} /></a>
       </div>
-      <div class="pcards">
+      <div class="pcards" data-stagger="110">
         {caseStudies[lang].map((c, i) => <ProjectCard lang={lang} c={c} tone={i} />)}
       </div>
     </div>
@@ -69,9 +69,9 @@ const h = t.home;
     <div class="wrap">
       <div class="section-top">
         <Mega lines={h.processTitle} class="mega-md" />
-        <a class="more" href={href(lang, 'experience/')}>{h.processCta} <Icon name="arrow" size={16} /></a>
+        <a class="more" data-reveal href={href(lang, 'experience/')}>{h.processCta} <Icon name="arrow" size={16} /></a>
       </div>
-      <ol class="process">
+      <ol class="process" data-stagger="110">
         {
           process[lang].map((p, i) => (
             <li>

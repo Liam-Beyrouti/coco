@@ -52,6 +52,12 @@ const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s 
     <meta property="og:image" content={new URL(url('og.jpg'), Astro.site)} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'fr_FR'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Scroll animations only when the visitor has not asked for reduced motion.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('anim');
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
@@ -89,7 +95,7 @@ const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s 
           !hideCta && (
             <div class="footer-cta">
               <Mega lines={t.footer.title} accentLast class="mega-md mega-light" />
-              <div class="footer-cta-actions">
+              <div class="footer-cta-actions" data-reveal data-delay="200">
                 <a class="pill" href={href(lang, 'contact/')}>
                   {t.home.ctaButton} <Icon name="arrow" size={16} />
                 </a>
@@ -101,7 +107,7 @@ const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s 
           )
         }
 
-        <nav class="sitemap" aria-label={lang === 'en' ? 'Site map' : 'Plan du site'}>
+        <nav data-stagger class="sitemap" aria-label={lang === 'en' ? 'Site map' : 'Plan du site'}>
           <div>
             <h2 class="sitemap-title">{t.footer.pages}</h2>
             <ul>{pages.map((s) => <li><a href={navLink(s).href}>{t.nav[s]}</a></li>)}</ul>
@@ -127,5 +133,10 @@ const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s 
         </div>
       </div>
     </footer>
+
+    <script>
+      import { initReveal } from '../lib/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

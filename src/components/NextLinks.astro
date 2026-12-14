@@ -30,8 +30,8 @@ const targets = (['about', 'work', 'experience', 'contact'] as Section[]).filter
 ---
 
 <section class="wrap next-links" aria-label={lang === 'en' ? 'Keep reading' : 'À lire aussi'}>
-  <h2 class="next-title">{lang === 'en' ? 'Keep reading' : 'À lire aussi'}</h2>
-  <ul>
+  <h2 data-reveal class="next-title">{lang === 'en' ? 'Keep reading' : 'À lire aussi'}</h2>
+  <ul data-stagger>
     {
       targets.map((s) => (
         <li>

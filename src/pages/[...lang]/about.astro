@@ -27,18 +27,18 @@ const a = t.about;
 
   <section class="section section-tight">
     <div class="wrap about-grid">
-      <div class="script-wrap">
+      <div class="script-wrap" data-reveal="draw">
         <span class="script">{a.script}</span>
         <svg class="script-ring" viewBox="0 0 300 120" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M40 70 C 20 30, 120 8, 190 14 C 270 20, 295 60, 250 92 C 205 120, 70 118, 30 88 C 8 70, 30 40, 80 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          <path pathLength="1" d="M40 70 C 20 30, 120 8, 190 14 C 270 20, 295 60, 250 92 C 205 120, 70 118, 30 88 C 8 70, 30 40, 80 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
         </svg>
       </div>
-      <div class="about-text">
+      <div class="about-text" data-stagger="100">
         {a.paragraphs.map((p, i) => <p class={i === 0 ? 'about-lead' : ''} set:html={rich(lang, p)} />)}
       </div>
     </div>
 
-    <div class="wrap tilted">
+    <div class="wrap tilted" data-stagger="130" data-anim="tilt">
       <figure class="tilt tilt-1">
         <Image src={brooklyn} alt={a.brooklynAlt} widths={[320, 560, 800]} sizes="(max-width: 760px) 80vw, 24vw" />
       </figure>
@@ -62,8 +62,8 @@ const a = t.about;
 
   <section class="section section-tight">
     <div class="wrap lang-row">
-      <h2 class="label-title">{a.languagesTitle}</h2>
-      <ul class="pills">
+      <h2 data-reveal class="label-title">{a.languagesTitle}</h2>
+      <ul class="pills" data-stagger="70">
         {languages[lang].map((l) => <li class="pill pill-static pill-sand">{l.name} · {l.level}</li>)}
       </ul>
     </div>

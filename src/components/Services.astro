@@ -16,9 +16,9 @@ const { lang, title, more } = Astro.props;
   <div class="wrap">
     <div class="section-top">
       <Mega lines={title} accentLast class="mega-md mega-light" />
-      {more && <a class="more more-light" href={href(lang, more.path)}>{more.label} <Icon name="arrow" size={16} /></a>}
+      {more && <a data-reveal class="more more-light" href={href(lang, more.path)}>{more.label} <Icon name="arrow" size={16} /></a>}
     </div>
-    <ul class="services">
+    <ul class="services" data-stagger>
       {
         services[lang].map((s, i) => (
           <li class="service">
