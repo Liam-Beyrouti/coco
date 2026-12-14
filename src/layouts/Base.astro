@@ -1,7 +1,10 @@
 ---
-import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/caveat/600.css';
 import '../styles/global.css';
-import { ui, profile, folio, sectionPath, type Lang, type Section } from '../content/site';
+import Mega from '../components/Mega.astro';
+import Icon from '../components/Icon.astro';
+import { ui, profile, sectionPath, caseStudies, type Lang, type Section } from '../content/site';
 import { href, url } from '../lib/paths';
 
 interface Props {
@@ -11,17 +14,22 @@ interface Props {
   description: string;
   /** Page title; omitted on the home page. */
   title?: string;
-  /** Section shown as current in the menu and used for the page number. */
+  /** Section shown as current in the menu. */
   section?: Section;
+  /** Hide the big "Let's work together" call to action (on the contact page). */
+  hideCta?: boolean;
 }
 
-const { lang, path, description, title, section } = Astro.props;
+const { lang, path, description, title, section, hideCta = false } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'en' ? 'fr' : 'en';
 const fullTitle = title ? `${title} · Cora Oudin` : t.siteTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const menu: Section[] = ['about', 'work', 'experience', 'contact'];
+const left: Section[] = ['about', 'work'];
+const right: Section[] = ['experience', 'contact'];
+const pages: Section[] = ['home', 'about', 'work', 'experience', 'contact'];
 const year = new Date().getFullYear();
+const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s === section ? 'page' : undefined });
 ---
 
 <!doctype html>
@@ -32,9 +40,11 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(href(other, path), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <meta name="theme-color" content="#F3EDE3" />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <meta name="theme-color" content="#2B1D14" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -46,25 +56,25 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip" href="#main">{t.skip}</a>
 
-    <header class="masthead">
-      <div class="wrap masthead-inner">
-        <a class="masthead-name" href={href(lang)}>Cora Oudin</a>
-        <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
-          <ul class="menu">
-            {
-              menu.map((s) => (
-                <li>
-                  <a href={href(lang, sectionPath[s])} aria-current={s === section ? 'page' : undefined}>
-                    {t.nav[s]}
-                  </a>
-                </li>
-              ))
-            }
-            <li class="menu-lang">
-              <a href={href(other, path)} hreflang={other} lang={other}>{t.switchLang}</a>
-            </li>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <ul class="topnav topnav-left">
+          {left.map((s) => <li><a href={navLink(s).href} aria-current={navLink(s).current}>{t.nav[s]}</a></li>)}
+        </ul>
+        <a class="logo" href={href(lang)} aria-label={`Cora Oudin, ${t.nav.home}`}>CORA</a>
+        <ul class="topnav topnav-right">
+          {right.map((s) => <li><a href={navLink(s).href} aria-current={navLink(s).current}>{t.nav[s]}</a></li>)}
+          <li>
+            <a class="lang" href={href(other, path)} hreflang={other} lang={other} aria-label={t.switchLangLabel}>{t.switchLang}</a>
+          </li>
+        </ul>
+        <details class="mobile-menu">
+          <summary>{t.menu}</summary>
+          <ul>
+            {pages.map((s) => <li><a href={navLink(s).href} aria-current={navLink(s).current}>{t.nav[s]}</a></li>)}
+            <li><a href={href(other, path)} hreflang={other} lang={other}>{t.switchLangLabel}</a></li>
           </ul>
-        </nav>
+        </details>
       </div>
     </header>
 
@@ -72,15 +82,49 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="colophon">
-      <div class="wrap colophon-inner">
-        <p>Cora Oudin · {t.footerTag} {year}</p>
-        <p class="colophon-links">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href={profile.linkedin} rel="noopener">LinkedIn</a>
-          <a href={url(profile.resume)} download>{t.resumeLink}</a>
-        </p>
-        {section && <p class="colophon-folio">{t.page} {folio[section]}</p>}
+    <footer class="footer">
+      <div class="dashes" aria-hidden="true"></div>
+      <div class="wrap">
+        {
+          !hideCta && (
+            <div class="footer-cta">
+              <Mega lines={t.footer.title} accentLast class="mega-md mega-light" />
+              <div class="footer-cta-actions">
+                <a class="pill" href={href(lang, 'contact/')}>
+                  {t.home.ctaButton} <Icon name="arrow" size={16} />
+                </a>
+                <a class="pill pill-outline-light" href={url(profile.resume)} download>
+                  {t.resume}
+                </a>
+              </div>
+            </div>
+          )
+        }
+
+        <nav class="sitemap" aria-label={lang === 'en' ? 'Site map' : 'Plan du site'}>
+          <div>
+            <h2 class="sitemap-title">{t.footer.pages}</h2>
+            <ul>{pages.map((s) => <li><a href={navLink(s).href}>{t.nav[s]}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2 class="sitemap-title">{t.footer.projects}</h2>
+            <ul>{caseStudies[lang].map((c) => <li><a href={href(lang, `work/${c.slug}/`)}>{c.title}</a></li>)}</ul>
+          </div>
+          <div>
+            <h2 class="sitemap-title">{t.footer.contact}</h2>
+            <ul>
+              <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+              <li><a href={profile.phoneHref}>{profile.phone}</a></li>
+              <li><a href={profile.linkedin} rel="noopener">LinkedIn</a></li>
+              <li><a href={url(profile.resume)} download>{t.resume}</a></li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="footer-bottom">
+          <p><span class="footer-logo">CORA OUDIN</span> · {t.footer.note} {year}</p>
+          <a href={href(other, path)} hreflang={other} lang={other}>{t.switchLangLabel}</a>
+        </div>
       </div>
     </footer>
   </body>

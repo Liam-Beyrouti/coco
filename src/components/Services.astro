@@ -1,0 +1,40 @@
+---
+import Mega from './Mega.astro';
+import Icon from './Icon.astro';
+import { services, type Lang } from '../content/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  title: readonly string[];
+  more?: { label: string; path: string };
+}
+const { lang, title, more } = Astro.props;
+---
+
+<section class="dark-section">
+  <div class="wrap">
+    <div class="section-top">
+      <Mega lines={title} accentLast class="mega-md mega-light" />
+      {more && <a class="more more-light" href={href(lang, more.path)}>{more.label} <Icon name="arrow" size={16} /></a>}
+    </div>
+    <ul class="services">
+      {
+        services[lang].map((s, i) => (
+          <li class="service">
+            <div class={`service-top tone-${i % 3}`} aria-hidden="true">
+              <span class="service-no">0{i + 1}</span>
+            </div>
+            <div class="service-body">
+              <h3 class="service-title">{s.title}</h3>
+              <p>{s.text}</p>
+              <a class="pill pill-small" href={href(lang, s.link.path)}>
+                {s.link.label} <Icon name="arrow" size={14} />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

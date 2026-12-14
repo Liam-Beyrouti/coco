@@ -1,0 +1,23 @@
+---
+import { band, ui, type Lang } from '../content/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="band" aria-label={ui[lang].home.bandLabel}>
+  <ul class="wrap band-list">
+    {
+      band.map((b) => (
+        <li>
+          <a class={`band-name band-${b.style}`} href={href(lang, b.path)}>
+            {b.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

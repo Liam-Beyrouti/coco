@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { ui, type CaseStudy, type Lang } from '../content/site';
+import { href, url } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  c: CaseStudy;
+  tone?: number;
+  showSummary?: boolean;
+}
+const { lang, c, tone = 0, showSummary = false } = Astro.props;
+const cover = c.visuals[0]?.image;
+---
+
+<article class="pcard">
+  <a class="pcard-link" href={href(lang, `work/${c.slug}/`)}>
+    <div class={`pcard-media tone-${tone % 3}`}>
+      {
+        cover ? (
+          <img src={url(cover)} alt="" loading="lazy" />
+        ) : (
+          <div class="pcard-cover" aria-hidden="true">
+            <span class="pcard-no">{c.no}</span>
+            <span class="pcard-company">{c.company}</span>
+          </div>
+        )
+      }
+      <span class="badge badge-dots pcard-dots"><Icon name="dots" size={16} /></span>
+      <span class="pcard-actions" aria-hidden="true">
+        <span class="badge badge-round"><Icon name="play" size={14} /></span>
+        <span class="badge badge-round"><Icon name="heart" size={14} /></span>
+      </span>
+    </div>
+    <div class="pcard-body">
+      <p class="pcard-meta">{c.company} · {c.years}</p>
+      <h3 class="pcard-title">{c.title}</h3>
+      {showSummary && <p class="pcard-summary">{c.summary}</p>}
+      <span class="pill pill-small">{ui[lang].work.open} <Icon name="arrow" size={14} /></span>
+    </div>
+  </a>
+</article>

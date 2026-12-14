@@ -1,45 +1,73 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Block from '../../components/Block.astro';
-import portrait from '../../assets/cora.webp';
-import { ui, folio, languages } from '../../content/site';
-import { langPaths } from '../../lib/paths';
+import Mega from '../../components/Mega.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Services from '../../components/Services.astro';
+import NextLinks from '../../components/NextLinks.astro';
+import brooklyn from '../../assets/cora-brooklyn.jpg';
+import met from '../../assets/cora-met.jpg';
+import { ui, languages } from '../../content/site';
+import { href, rich, langPaths } from '../../lib/paths';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = ui[lang];
-const [first, ...rest] = t.about.paragraphs;
+const a = t.about;
 ---
 
-<Base lang={lang} path="about/" title={t.about.title} description={t.about.description} section="about">
-  <PageHead title={t.about.title} folio={folio.about} />
-
-  <section class="wrap block about">
-    <figure class="about-photo">
-      <Image src={portrait} alt={lang === 'en' ? 'Portrait of Cora Oudin' : 'Portrait de Cora Oudin'} widths={[320, 560]} sizes="(max-width: 860px) 60vw, 22vw" />
-    </figure>
-    <div class="block-body prose">
-      <p class="lead">{first}</p>
-      {rest.map((p) => <p>{p}</p>)}
+<Base lang={lang} path="about/" title={t.nav.about} description={a.description} section="about">
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs lang={lang} items={[{ label: t.nav.about }]} />
+      <Mega as="h1" lines={a.title} flip={[0, a.titleFlip]} class="mega-xl" />
     </div>
   </section>
 
-  <Block heading={t.about.whatTitle}>
-    <dl class="defs">
-      {
-        t.about.what.map((w) => (
-          <div>
-            <dt>{w.term}</dt>
-            <dd>{w.text}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </Block>
+  <section class="section section-tight">
+    <div class="wrap about-grid">
+      <div class="script-wrap">
+        <span class="script">{a.script}</span>
+        <svg class="script-ring" viewBox="0 0 300 120" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M40 70 C 20 30, 120 8, 190 14 C 270 20, 295 60, 250 92 C 205 120, 70 118, 30 88 C 8 70, 30 40, 80 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="about-text">
+        {a.paragraphs.map((p, i) => <p class={i === 0 ? 'about-lead' : ''} set:html={rich(lang, p)} />)}
+      </div>
+    </div>
 
-  <Block heading={t.about.languagesTitle}>
-    <p>{languages[lang].map((l) => `${l.name}, ${l.level}`).join(' · ')}</p>
-  </Block>
+    <div class="wrap tilted">
+      <figure class="tilt tilt-1">
+        <Image src={brooklyn} alt={a.brooklynAlt} widths={[320, 560, 800]} sizes="(max-width: 760px) 80vw, 24vw" />
+      </figure>
+      <a class="tilt tilt-card tilt-2" href={href(lang, a.cards[0]!.path)}>
+        <span class="tilt-big">{a.cards[0]!.big}</span>
+        <span class="tilt-small">{a.cards[0]!.small}</span>
+        <span class="tilt-arrow"><Icon name="arrow" size={18} /></span>
+      </a>
+      <figure class="tilt tilt-3">
+        <Image src={met} alt={t.home.metAlt} widths={[320, 560, 800]} sizes="(max-width: 760px) 80vw, 24vw" />
+      </figure>
+      <a class="tilt tilt-card tilt-4" href={href(lang, a.cards[1]!.path)}>
+        <span class="tilt-big">{a.cards[1]!.big}</span>
+        <span class="tilt-small">{a.cards[1]!.small}</span>
+        <span class="tilt-arrow"><Icon name="arrow" size={18} /></span>
+      </a>
+    </div>
+  </section>
+
+  <Services lang={lang} title={a.servicesTitle} more={{ label: t.experience.skills, path: 'experience/#skills' }} />
+
+  <section class="section section-tight">
+    <div class="wrap lang-row">
+      <h2 class="label-title">{a.languagesTitle}</h2>
+      <ul class="pills">
+        {languages[lang].map((l) => <li class="pill pill-static pill-sand">{l.name} · {l.level}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <NextLinks lang={lang} current="about" />
 </Base>

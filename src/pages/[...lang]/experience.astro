@@ -1,74 +1,89 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import Block from '../../components/Block.astro';
-import { ui, folio, profile, experience, education, skills, tools, languages } from '../../content/site';
-import { href, url, langPaths } from '../../lib/paths';
+import Mega from '../../components/Mega.astro';
+import Icon from '../../components/Icon.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import NextLinks from '../../components/NextLinks.astro';
+import { ui, profile, experience, education, skills, tools, languages } from '../../content/site';
+import { href, url, rich, langPaths } from '../../lib/paths';
 
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = ui[lang];
+const e = t.experience;
 ---
 
-<Base lang={lang} path="experience/" title={t.experience.title} description={t.experience.description} section="experience">
-  <PageHead title={t.experience.title} folio={folio.experience} lead={t.experience.intro}>
-    <p class="page-action"><a href={url(profile.resume)} download>{t.experience.download}</a></p>
-  </PageHead>
+<Base lang={lang} path="experience/" title={t.nav.experience} description={e.description} section="experience">
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs lang={lang} items={[{ label: t.nav.experience }]} />
+      <Mega as="h1" lines={e.title} class="mega-xl" />
+      <p class="page-intro">{e.intro}</p>
+      <a class="pill" href={url(profile.resume)} download>{t.resume} <Icon name="arrow" size={16} /></a>
+    </div>
+  </section>
 
-  <Block heading={t.experience.work}>
-    <ol class="jobs">
-      {
-        experience[lang].map((x) => (
-          <li class="job">
-            <h3 class="job-title">{x.role}</h3>
-            <p class="job-meta">
-              {x.company} · {x.location} · {x.period}
-            </p>
-            <ul class="dash-list">{x.points.map((p) => <li>{p}</li>)}</ul>
-            {x.caseSlug && (
-              <p class="job-link">
-                <a href={href(lang, `work/${x.caseSlug}/`)}>{t.experience.seeProject}</a>
-              </p>
-            )}
-          </li>
-        ))
-      }
-    </ol>
-  </Block>
+  <section class="section section-sand">
+    <div class="wrap">
+      <h2 class="label-title">{e.work}</h2>
+      <ol class="jobs">
+        {
+          experience[lang].map((x) => (
+            <li class="job" id={x.id}>
+              <div class="job-side">
+                <span class="pill pill-static pill-small">{x.company}</span>
+                <span class="job-period">{x.period}</span>
+                <span class="job-place">{x.location}</span>
+              </div>
+              <div class="job-main">
+                <h3 class="job-role">{x.role}</h3>
+                <ul class="ticks">{x.points.map((p) => <li set:html={rich(lang, p)} />)}</ul>
+                {x.caseSlug && (
+                  <a class="more" href={href(lang, `work/${x.caseSlug}/`)}>
+                    {e.seeProject} <Icon name="arrow" size={16} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 
-  <Block heading={t.experience.education}>
-    <ul class="rows">
-      {
-        education[lang].map((e) => (
-          <li>
-            <span>
-              {e.degree}, {e.school}
-            </span>
-            <span class="rows-end">{e.year}</span>
-          </li>
-        ))
-      }
-    </ul>
-  </Block>
+  <section class="section section-tight" id="education">
+    <div class="wrap">
+      <h2 class="label-title">{e.education}</h2>
+      <ul class="edu">
+        {
+          education[lang].map((d) => (
+            <li>
+              <span class="edu-year">{d.year}</span>
+              <span class="edu-degree">{d.degree}</span>
+              <span class="edu-school">{d.school}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-  <Block heading={t.experience.skills}>
-    <ul class="cols-list">{skills[lang].map((s) => <li>{s}</li>)}</ul>
-  </Block>
+  <section class="section section-tight" id="skills">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="label-title">{e.skills}</h2>
+        <ul class="pills">{skills[lang].map((s) => <li class="pill pill-static pill-sand">{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="label-title">{e.tools}</h2>
+        <dl class="tools">
+          {tools[lang].map((g) => <div><dt>{g.group}</dt><dd>{g.items}</dd></div>)}
+        </dl>
+        <h2 class="label-title label-spaced">{e.languages}</h2>
+        <ul class="pills">{languages[lang].map((l) => <li class="pill pill-static pill-sand">{l.name} · {l.level}</li>)}</ul>
+      </div>
+    </div>
+  </section>
 
-  <Block heading={t.experience.tools}>
-    <dl class="defs defs-compact">
-      {
-        tools[lang].map((g) => (
-          <div>
-            <dt>{g.group}</dt>
-            <dd>{g.items}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </Block>
-
-  <Block heading={t.experience.languages}>
-    <p>{languages[lang].map((l) => `${l.name}, ${l.level}`).join(' · ')}</p>
-  </Block>
+  <NextLinks lang={lang} current="experience" />
 </Base>

@@ -1,0 +1,37 @@
+---
+import { ui, type Lang } from '../content/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  items: { label: string; path?: string }[];
+}
+const { lang, items } = Astro.props;
+const all = [{ label: ui[lang].breadcrumbHome, path: '' }, ...items];
+const site = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: it.label,
+    ...(it.path !== undefined ? { item: new URL(href(lang, it.path), site).href } : {}),
+  })),
+};
+---
+
+<nav class="crumbs" aria-label={lang === 'en' ? 'Breadcrumb' : 'Fil d’Ariane'}>
+  <ol>
+    {
+      all.map((it, i) =>
+        it.path !== undefined && i < all.length - 1 ? (
+          <li><a href={href(lang, it.path)}>{it.label}</a></li>
+        ) : (
+          <li aria-current="page">{it.label}</li>
+        ),
+      )
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

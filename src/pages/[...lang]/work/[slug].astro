@@ -1,8 +1,10 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Block from '../../../components/Block.astro';
-import { ui, folio, caseStudies, langs } from '../../../content/site';
-import { href, url } from '../../../lib/paths';
+import Icon from '../../../components/Icon.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { ui, caseStudies, langs } from '../../../content/site';
+import { href, url, rich, plain } from '../../../lib/paths';
 
 export function getStaticPaths() {
   return langs.flatMap((lang) =>
@@ -15,72 +17,91 @@ export function getStaticPaths() {
 
 const { lang, slug } = Astro.props;
 const t = ui[lang];
+const s = t.caseStudy;
 const all = caseStudies[lang];
 const i = all.findIndex((c) => c.slug === slug);
 const c = all[i]!;
-const next = all[(i + 1) % all.length]!;
-const projectWord = lang === 'en' ? 'Project' : 'Projet';
+const others = all.filter((o) => o.slug !== slug);
 ---
 
-<Base lang={lang} path={`work/${slug}/`} title={c.title} description={c.summary} section="work">
-  <header class="wrap page-head">
-    <p class="crumbs">
-      <a href={href(lang, 'work/')}>{t.caseStudy.back}</a> / {projectWord} {c.no}
-    </p>
-    <div class="page-head-row">
-      <h1 class="page-title">{c.title}</h1>
-      <span class="page-folio" aria-hidden="true">{folio.work}.{c.no}</span>
+<Base lang={lang} path={`work/${slug}/`} title={c.title} description={plain(c.summary)} section="work">
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs lang={lang} items={[{ label: t.nav.work, path: 'work/' }, { label: c.title }]} />
+      <p class="pill pill-static">{c.no} · {c.company}</p>
+      <h1 class="case-title">{c.title}</h1>
+      <p class="page-intro">{c.summary}</p>
+      <dl class="facts">
+        <div><dt>{s.role}</dt><dd>{c.role}</dd></div>
+        <div><dt>{s.period}</dt><dd>{c.period}</dd></div>
+        <div><dt>{s.location}</dt><dd>{c.location}</dd></div>
+        <div><dt>{s.sector}</dt><dd>{c.sector}</dd></div>
+      </dl>
     </div>
-    <p class="lead page-lead">{c.summary}</p>
-    <dl class="facts">
-      <div><dt>{t.caseStudy.role}</dt><dd>{c.role}</dd></div>
-      <div><dt>{t.caseStudy.period}</dt><dd>{c.period}</dd></div>
-      <div><dt>{t.caseStudy.location}</dt><dd>{c.location}</dd></div>
-      <div><dt>{t.caseStudy.sector}</dt><dd>{c.sector}</dd></div>
-    </dl>
-  </header>
+  </section>
 
-  <Block heading={t.caseStudy.context}>
-    <div class="prose">{c.context.map((p) => <p>{p}</p>)}</div>
-  </Block>
-
-  <Block heading={t.caseStudy.mission}>
-    <ul class="dash-list">{c.mission.map((m) => <li>{m}</li>)}</ul>
-  </Block>
-
-  <Block heading={t.caseStudy.deliverables}>
-    <ul class="cols-list">{c.deliverables.map((d) => <li>{d}</li>)}</ul>
-  </Block>
-
-  <Block heading={t.caseStudy.figures}>
-    <div class="plates">
-      {
-        c.visuals.map((v, n) => (
-          <figure class="plate">
-            {v.image ? (
-              <img src={url(v.image)} alt={v.label} loading="lazy" />
-            ) : (
-              <div class="plate-empty">{t.caseStudy.visualSoon}</div>
-            )}
-            <figcaption>
-              {t.caseStudy.fig} {n + 1}. {v.label}
-            </figcaption>
-          </figure>
-        ))
-      }
+  <section class="section section-tight">
+    <div class="wrap case-grid">
+      <div class="dark-box">
+        <h2 class="box-title">{s.context}</h2>
+        {c.context.map((p) => <p set:html={rich(lang, p)} />)}
+      </div>
+      <div class="case-mission">
+        <h2 class="box-title">{s.mission}</h2>
+        <ul class="ticks">{c.mission.map((m) => <li set:html={rich(lang, m)} />)}</ul>
+        <a class="pill pill-small" href={href(lang, `experience/#${c.slug}`)}>{s.inExperience} <Icon name="arrow" size={14} /></a>
+      </div>
     </div>
-  </Block>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <h2 class="label-title">{s.deliverables}</h2>
+      <ul class="pills">{c.deliverables.map((d) => <li class="pill pill-static pill-sand">{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap">
+      <h2 class="label-title">{s.gallery}</h2>
+      <div class="gallery">
+        {
+          c.visuals.map((v, n) => (
+            <figure class="gallery-item">
+              <div class={`gallery-frame tone-${n % 3}`}>
+                {v.image ? <img src={url(v.image)} alt={v.label} loading="lazy" /> : <span class="gallery-soon">{s.visualSoon}</span>}
+                <span class="badge badge-round gallery-badge" aria-hidden="true"><Icon name="heart" size={14} /></span>
+              </div>
+              <figcaption>{v.label}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   {
     c.afterword && (
-      <Block heading={lang === 'en' ? 'Afterwards' : 'Et ensuite'}>
-        <p class="prose">{c.afterword}</p>
-      </Block>
+      <section class="section section-tight">
+        <div class="wrap">
+          <div class="dashed-box">
+            <h2 class="label-title">{s.afterword}</h2>
+            <p set:html={rich(lang, c.afterword)} />
+          </div>
+        </div>
+      </section>
     )
   }
 
-  <nav class="wrap next" aria-label={t.caseStudy.next}>
-    <span class="next-label">{t.caseStudy.next}</span>
-    <a href={href(lang, `work/${next.slug}/`)}>{next.title} →</a>
-  </nav>
+  <section class="section section-sand">
+    <div class="wrap">
+      <div class="section-top">
+        <h2 class="mega mega-md">{s.others}</h2>
+        <a class="more" href={href(lang, 'work/')}>{t.home.workCta} <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="pcards pcards-two">
+        {others.map((o) => <ProjectCard lang={lang} c={o} tone={all.indexOf(o)} />)}
+      </div>
+    </div>
+  </section>
 </Base>

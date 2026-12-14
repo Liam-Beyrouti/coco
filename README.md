@@ -17,17 +17,24 @@ Five pages, each in English (`/`) and French (`/fr/`): home, about, work (+ one 
 | What | File |
 | --- | --- |
 | All text (EN + FR), experience, projects | `src/content/site.ts` |
-| Colors, font, layout | `src/styles/global.css` (palette at the top) |
+| Colors, fonts, layout | `src/styles/global.css` (palette at the top) |
+| Reusable blocks (cards, band, titles, breadcrumbs) | `src/components/` |
 | Pages | `src/pages/[...lang]/` (one file serves both languages) |
-| Header, footer, page numbers | `src/layouts/Base.astro` |
-| Portrait | `src/assets/cora.webp` |
+| Header, footer and site map | `src/layouts/Base.astro` |
+| Photos | `src/assets/` |
 | Résumé PDF, favicon, social share image | `public/` |
+
+## Internal links in texts
+
+In `src/content/site.ts`, write `[label](path)` inside a text to link another page, e.g.
+`[Com’ d’Azur](work/com-dazur/)` or `[ESCCOM](experience/#education)`. The link follows the page language.
 
 ## Add a real visual to a case study
 
 1. Drop the image in `public/work/` (e.g. `public/work/virage-feed.jpg`).
 2. In `src/content/site.ts`, on the matching slot in `visuals`, add `image: 'work/virage-feed.jpg'`
    (do it in both `en` and `fr`).
+3. The first visual of each project is also its cover on the project cards.
 
 ## Deploy (GitHub Pages)
 

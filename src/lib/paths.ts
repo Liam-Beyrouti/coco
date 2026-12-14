@@ -13,3 +13,13 @@ export const langPaths = () => [
   { params: { lang: undefined }, props: { lang: 'en' as Lang } },
   { params: { lang: 'fr' }, props: { lang: 'fr' as Lang } },
 ];
+
+const escape = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Turn "[label](path)" in a content string into internal links. */
+export const rich = (lang: Lang, text: string) =>
+  escape(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, path) => `<a href="${href(lang, path)}">${label}</a>`);
+
+/** Remove the "[label](path)" markup, keeping the label (for plain-text uses). */
+export const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');

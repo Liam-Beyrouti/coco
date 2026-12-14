@@ -1,14 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import { ui } from '../content/site';
+import Mega from '../components/Mega.astro';
+import { ui, caseStudies, sectionPath, type Section } from '../content/site';
 import { href } from '../lib/paths';
 
-const t = ui.en.notFound;
+const t = ui.en;
+const pages: Section[] = ['home', 'about', 'work', 'experience', 'contact'];
 ---
 
-<Base lang="en" path="" title={t.title} description={t.text}>
-  <PageHead title={t.title} folio="404" lead={t.text}>
-    <p class="page-action"><a href={href('en')}>{t.back}</a></p>
-  </PageHead>
+<Base lang="en" path="" title={t.notFound.title} description={t.notFound.text}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Mega as="h1" lines={['Oops,', '404']} accentLast class="mega-xl" />
+      <p class="page-intro">{t.notFound.text}</p>
+      <ul class="pills">
+        {pages.map((s) => <li><a class="pill pill-sand" href={href('en', sectionPath[s])}>{t.nav[s]}</a></li>)}
+        {caseStudies.en.map((c) => <li><a class="pill pill-sand" href={href('en', `work/${c.slug}/`)}>{c.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
 </Base>

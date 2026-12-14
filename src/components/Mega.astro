@@ -1,0 +1,32 @@
+---
+// Huge wide uppercase title, one line per entry. `flip` draws one letter
+// upside down (line index, letter index), a nod to the reference design.
+interface Props {
+  lines: readonly string[] | string;
+  as?: 'h1' | 'h2';
+  flip?: [number, number];
+  accentLast?: boolean;
+  class?: string;
+}
+const { lines, as: Tag = 'h2', flip, accentLast = false, class: cls } = Astro.props;
+const list = typeof lines === 'string' ? [lines] : [...lines];
+const label = list.join(' ').replace(/- /g, '');
+---
+
+<Tag class:list={['mega', cls]} aria-label={label}>
+  {
+    list.map((line, li) => (
+      <span class:list={['mega-line', { 'mega-accent': accentLast && li === list.length - 1 && list.length > 1 }]} aria-hidden="true">
+        {flip && flip[0] === li && flip[1] >= 0 ? (
+          <>
+            {line.slice(0, flip[1])}
+            <span class="flip">{line[flip[1]]}</span>
+            {line.slice(flip[1] + 1)}
+          </>
+        ) : (
+          line
+        )}
+      </span>
+    ))
+  }
+</Tag>

@@ -1,0 +1,47 @@
+---
+// "Keep reading" tiles pointing to the other pages of the site.
+import Icon from './Icon.astro';
+import { ui, sectionPath, type Lang, type Section } from '../content/site';
+import { href } from '../lib/paths';
+
+interface Props {
+  lang: Lang;
+  current: Section;
+}
+const { lang, current } = Astro.props;
+const t = ui[lang];
+const blurbs: Record<Lang, Record<Section, string>> = {
+  en: {
+    home: 'Back to the start',
+    about: 'Who I am and what I do',
+    work: 'Three projects, in detail',
+    experience: 'Roles, education and tools',
+    contact: 'Email, phone and LinkedIn',
+  },
+  fr: {
+    home: 'Retour au début',
+    about: 'Qui je suis et ce que je fais',
+    work: 'Trois projets en détail',
+    experience: 'Postes, formation et outils',
+    contact: 'Email, téléphone et LinkedIn',
+  },
+};
+const targets = (['about', 'work', 'experience', 'contact'] as Section[]).filter((s) => s !== current);
+---
+
+<section class="wrap next-links" aria-label={lang === 'en' ? 'Keep reading' : 'À lire aussi'}>
+  <h2 class="next-title">{lang === 'en' ? 'Keep reading' : 'À lire aussi'}</h2>
+  <ul>
+    {
+      targets.map((s) => (
+        <li>
+          <a href={href(lang, sectionPath[s])}>
+            <span class="next-name">{t.nav[s]}</span>
+            <span class="next-blurb">{blurbs[lang][s]}</span>
+            <span class="next-arrow"><Icon name="arrow" size={22} /></span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
