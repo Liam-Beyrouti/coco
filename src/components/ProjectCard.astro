@@ -34,7 +34,7 @@ const cover = c.visuals[0]?.image;
     </div>
     <div class="pcard-body">
       <p class="pcard-meta">{c.company} · {c.years}</p>
-      <h3 class="pcard-title">{c.title}</h3>
+      <h3 class="pcard-title" style={`view-transition-name: title-${c.slug}`}>{c.title}</h3>
       {showSummary && <p class="pcard-summary">{c.summary}</p>}
       <span class="pill pill-small">{ui[lang].work.open} <Icon name="arrow" size={14} /></span>
     </div>

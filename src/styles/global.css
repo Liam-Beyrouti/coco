@@ -487,12 +487,86 @@ a.pill-outline-light:hover {
   color: var(--cream);
   padding: 2.4rem 0;
 }
+.band {
+  position: relative;
+  overflow: hidden;
+}
+.band.is-paused .band-track {
+  animation-play-state: paused;
+}
+.band-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1.5px solid var(--caramel);
+  border-radius: 50%;
+  background: var(--espresso);
+  color: var(--cream);
+  cursor: pointer;
+  box-shadow: -28px 0 22px 14px var(--espresso);
+}
+.band-toggle:hover {
+  background: var(--caramel);
+  color: var(--espresso);
+}
+.band-toggle .i-play,
+.band-toggle[aria-pressed='true'] .i-pause {
+  display: none;
+}
+.band-toggle[aria-pressed='true'] .i-play {
+  display: block;
+}
+.band-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.band:hover .band-track,
+.band:focus-within .band-track {
+  animation-play-state: paused;
+}
 .band-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-shrink: 0;
   align-items: center;
-  justify-content: space-around;
-  gap: 1rem 2.5rem;
+}
+.band-list li {
+  display: flex;
+  align-items: center;
+}
+.band-list li::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin: 0 clamp(1.75rem, 4vw, 3.25rem);
+  border-radius: 50%;
+  background: var(--caramel);
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-25%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-track {
+    width: auto;
+    justify-content: center;
+  }
+  .band-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+  .band-list[aria-hidden],
+  .band-toggle {
+    display: none;
+  }
 }
 .band-name {
   text-decoration: none;
@@ -1517,4 +1591,42 @@ a.pill-outline-light:hover {
 }
 .tilt-4 {
   --rot: 4deg;
+}
+
+/* ───────── Page transitions ─────────
+   Native cross-document view transitions: pages cross-fade with a small
+   lift, the top bar stays put, and a project card's title glides into the
+   project page's heading. Browsers without support just load the page. */
+@view-transition {
+  navigation: auto;
+}
+.topbar {
+  view-transition-name: topbar;
+}
+::view-transition-old(root) {
+  animation: vt-out 0.28s ease-in both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.5s var(--ease-out) both;
+}
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }

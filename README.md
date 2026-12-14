@@ -36,6 +36,18 @@ In `src/content/site.ts`, write `[label](path)` inside a text to link another pa
    (do it in both `en` and `fr`).
 3. The first visual of each project is also its cover on the project cards.
 
+## Share images
+
+Each page has its own preview image for LinkedIn, WhatsApp, etc. (`public/og/`).
+After changing a title or a photo, regenerate them, then commit:
+
+```bash
+npm i -D playwright && npx playwright install chromium   # once
+npm run og
+```
+
+The templates are in `src/pages/og/[card].astro` and are never published.
+
 ## Deploy (GitHub Pages)
 
 1. Repo **Settings → Pages → Source: GitHub Actions**.

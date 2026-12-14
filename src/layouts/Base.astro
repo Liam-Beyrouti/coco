@@ -4,8 +4,9 @@ import '@fontsource/caveat/600.css';
 import '../styles/global.css';
 import Mega from '../components/Mega.astro';
 import Icon from '../components/Icon.astro';
-import { ui, profile, sectionPath, caseStudies, type Lang, type Section } from '../content/site';
-import { href, url } from '../lib/paths';
+import portrait from '../assets/cora.webp';
+import { ui, profile, sectionPath, caseStudies, skills, type Lang, type Section } from '../content/site';
+import { href, url, ogKey } from '../lib/paths';
 
 interface Props {
   lang: Lang;
@@ -29,6 +30,35 @@ const left: Section[] = ['about', 'work'];
 const right: Section[] = ['experience', 'contact'];
 const pages: Section[] = ['home', 'about', 'work', 'experience', 'contact'];
 const year = new Date().getFullYear();
+const site = Astro.site!;
+const ogImage = new URL(url(`og/${lang}-${ogKey(path)}.jpg`), site);
+
+// Structured data so search engines know who Cora is (home page only).
+const homeUrl = new URL(href(lang), site).href;
+const jsonLd =
+  section === 'home'
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          name: profile.fullName,
+          alternateName: profile.name,
+          jobTitle: t.home.pill,
+          description,
+          url: homeUrl,
+          image: new URL(portrait.src, site).href,
+          email: `mailto:${profile.email}`,
+          telephone: profile.phoneHref.replace('tel:', ''),
+          address: { '@type': 'PostalAddress', addressLocality: 'Jacksonville', addressRegion: 'FL', addressCountry: 'US' },
+          sameAs: [profile.linkedin],
+          alumniOf: { '@type': 'CollegeOrUniversity', name: 'ESCCOM' },
+          worksFor: { '@type': 'Organization', name: 'Operation Lifeline' },
+          knowsLanguage: ['fr', 'en'],
+          knowsAbout: skills[lang],
+        },
+        { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Cora Oudin', url: homeUrl, inLanguage: lang },
+      ]
+    : null;
 const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s === section ? 'page' : undefined });
 ---
 
@@ -43,15 +73,23 @@ const navLink = (s: Section) => ({ href: href(lang, sectionPath[s]), current: s 
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(href(other, path), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <meta name="theme-color" content="#2B1D14" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(url('og.jpg'), Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:site_name" content="Cora Oudin" />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'fr_FR'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       // Scroll animations only when the visitor has not asked for reduced motion.
       if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {

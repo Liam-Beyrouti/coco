@@ -8,6 +8,7 @@ export default defineConfig({
   site: 'https://liam-beyrouti.github.io',
   base: '/coco',
   trailingSlash: 'ignore',
+  devToolbar: { enabled: false },
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/404/'),

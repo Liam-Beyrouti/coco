@@ -1,0 +1,94 @@
+---
+// Share-image templates (1200×630), one per page and language.
+// Only built when OG_CARDS=1, by `npm run og`, which screenshots them into
+// public/og/. They never ship with the site.
+import { Image } from 'astro:assets';
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/global.css';
+import portrait from '../../assets/cora.webp';
+import brooklyn from '../../assets/cora-brooklyn.jpg';
+import met from '../../assets/cora-met.jpg';
+import { ui, caseStudies, langs, type Lang, type CaseStudy } from '../../content/site';
+
+type Card = { id: string; lang: Lang; pill: string; title: string; photo?: ImageMetadata; cs?: CaseStudy; tone: number };
+
+export function getStaticPaths() {
+  if (process.env.OG_CARDS !== '1') return [];
+  const cards: Card[] = langs.flatMap((lang) => {
+    const t = ui[lang];
+    const base: Card[] = [
+      { id: `${lang}-home`, lang, pill: t.home.pill, title: 'Cora Oudin', photo: portrait, tone: 0 },
+      { id: `${lang}-about`, lang, pill: t.nav.about, title: t.about.title, photo: brooklyn, tone: 0 },
+      { id: `${lang}-work`, lang, pill: t.nav.work, title: t.work.title, photo: met, tone: 0 },
+      { id: `${lang}-experience`, lang, pill: t.nav.experience, title: t.experience.title.join(' '), photo: portrait, tone: 0 },
+      { id: `${lang}-contact`, lang, pill: t.nav.contact, title: t.contact.title.join(' ').replace(' -', '-'), photo: met, tone: 0 },
+    ];
+    const cases: Card[] = caseStudies[lang].map((c, i) => ({
+      id: `${lang}-work-${c.slug}`,
+      lang,
+      pill: `${c.no} · ${c.company}`,
+      title: c.title,
+      cs: c,
+      tone: i,
+    }));
+    return [...base, ...cases];
+  });
+  return cards.map((card) => ({ params: { card: card.id }, props: { card } }));
+}
+
+const { card } = Astro.props as { card: Card };
+const len = card.title.length;
+const size = len > 26 ? 66 : len > 14 ? 84 : 118;
+---
+
+<html lang={card.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <style>
+      body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--cream); }
+      .og { position: relative; width: 1200px; height: 630px; display: grid; grid-template-rows: 64px 1fr 56px; }
+      .og-top { background: var(--espresso); color: var(--cream); display: flex; align-items: center; justify-content: space-between; padding: 0 56px; }
+      .og-logo { font-stretch: 125%; font-weight: 900; font-size: 30px; letter-spacing: -0.02em; }
+      .og-role { font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+      .og-main { display: grid; grid-template-columns: 1fr 330px; gap: 48px; align-items: center; padding: 0 56px; }
+      .og-title { margin-top: 26px; font-stretch: 125%; font-weight: 880; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.02em; color: var(--espresso); }
+      .og-name { margin-top: 24px; font-size: 20px; font-weight: 600; color: var(--mocha); }
+      .og-photo img, .og-cover { width: 330px; height: 400px; object-fit: cover; border-radius: 26px; border: 3px solid var(--espresso); }
+      .og-cover { display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; box-sizing: border-box; color: var(--cream); }
+      .og-cover.tone-1 { color: var(--espresso); }
+      .og-cover b { font-stretch: 125%; font-weight: 900; font-size: 130px; line-height: 0.85; }
+      .og-cover span { margin-top: 10px; font-weight: 700; font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; }
+      .og-band { background: var(--espresso); --dash: repeating-linear-gradient(90deg, var(--cream) 0 26px, transparent 26px 46px); background-image: var(--dash); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 50%; }
+      .og .pill { font-size: 17px; }
+    </style>
+  </head>
+  <body>
+    <div class="og">
+      <div class="og-top">
+        <span class="og-logo">CORA</span>
+        <span class="og-role">{ui[card.lang].home.tags.join(' · ')}</span>
+      </div>
+      <div class="og-main">
+        <div>
+          <span class="pill pill-static">{card.pill}</span>
+          <div class="og-title" style={`font-size:${size}px`}>{card.title}</div>
+          {card.title !== 'Cora Oudin' && <div class="og-name">Cora Oudin · {ui[card.lang].home.pill}</div>}
+        </div>
+        {
+          card.photo ? (
+            <div class="og-photo">
+              <Image src={card.photo} alt="" width={660} />
+            </div>
+          ) : (
+            <div class={`og-cover tone-${card.tone % 3}`}>
+              <b>{card.cs!.no}</b>
+              <span>{card.cs!.company}</span>
+            </div>
+          )
+        }
+      </div>
+      <div class="og-band"></div>
+    </div>
+  </body>
+</html>

@@ -1,4 +1,7 @@
 ---
+// Dark band of workplaces, scrolling like a ticker. The first copy is the
+// real, accessible list; the others only fill the loop and are hidden from
+// screen readers and keyboard.
 import { band, ui, type Lang } from '../content/site';
 import { href } from '../lib/paths';
 
@@ -6,18 +9,39 @@ interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const copies = [0, 1, 2, 3];
+const labels = lang === 'en' ? { pause: 'Pause the scrolling band', play: 'Play the scrolling band' } : { pause: 'Mettre le bandeau en pause', play: 'Relancer le bandeau' };
 ---
 
 <section class="band" aria-label={ui[lang].home.bandLabel}>
-  <ul class="wrap band-list" data-stagger="70">
+  <div class="band-track">
     {
-      band.map((b) => (
-        <li>
-          <a class={`band-name band-${b.style}`} href={href(lang, b.path)}>
-            {b.name}
-          </a>
-        </li>
+      copies.map((n) => (
+        <ul class="band-list" aria-hidden={n > 0 ? 'true' : undefined}>
+          {band.map((b) => (
+            <li>
+              <a class={`band-name band-${b.style}`} href={href(lang, b.path)} tabindex={n > 0 ? -1 : undefined}>
+                {b.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       ))
     }
-  </ul>
+  </div>
+  <button class="band-toggle" type="button" aria-pressed="false" aria-label={labels.pause} data-pause={labels.pause} data-play={labels.play}>
+    <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg>
+    <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4v16l13-8z" /></svg>
+  </button>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.band-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', (paused ? btn.dataset.play : btn.dataset.pause) ?? '');
+      btn.closest('.band')?.classList.toggle('is-paused', paused);
+    });
+  });
+</script>

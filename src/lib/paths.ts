@@ -23,3 +23,6 @@ export const rich = (lang: Lang, text: string) =>
 
 /** Remove the "[label](path)" markup, keeping the label (for plain-text uses). */
 export const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+/** File key of a page's share image: '' -> 'home', 'work/com-dazur/' -> 'work-com-dazur'. */
+export const ogKey = (path: string) => path.replace(/\/$/, '').replace(/\//g, '-') || 'home';
